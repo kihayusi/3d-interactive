@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#164e3e"><title>BCC Ano · Campus Explorer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
+<body class="signed-out"><header inert><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 5l9 5.5"/><path d="M5 10.5V19h14v-8.5"/><path d="M9 10.5V19M15 10.5V19M3 19h18"/></svg></span><strong>BCC Ano</strong><span class="divider"></span><span>Campus Explorer</span></div><button id="edit-avatar">My avatar</button><button id="account-button">Schedule</button><button id="help" aria-label="Show walking controls">?</button></header>
+<dialog id="wardrobe" aria-labelledby="wardrobe-title">
+<form method="dialog"><div class="wardrobe-heading"><h2 id="wardrobe-title">My avatar</h2><button aria-label="Close avatar editor">×</button></div>
+<div class="wardrobe-body"><div id="portrait" aria-label="Student avatar preview" role="img"></div>
+<div class="wardrobe-fields">
+<label>Hairstyle<select name="style"><option value="short">Short</option><option value="bob">Bob</option><option value="bun">High bun</option></select></label>
+<label>Hair color<input name="hair" type="color" value="#44382e"></label>
+<label>Skin tone<input name="skin" type="color" value="#dba77f"></label>
+<label>Top<select name="sleeves"><option value="short">Short sleeves</option><option value="long">Long sleeves</option></select></label>
+<label>Top color<input name="shirt" type="color" value="#296550"></label>
+<label>Trousers<input name="pants" type="color" value="#3a4d55" aria-label="Trouser color"></label>
+</div></div><button class="wardrobe-done">Done</button></form></dialog>
+<main inert id="world" aria-label="Interactive campus"><aside id="tips" hidden><strong>Explore the grounds</strong><p>Walk with WASD or arrow keys. Drag the scene to look around and scroll or pinch to zoom. Inside the building, drag to look around at eye level. On touchscreens, use the walking pad.</p></aside>
+<div id="speech-bubble" aria-hidden="true" hidden></div>
+<section class="chat" aria-label="Campus chat">
+  <div id="messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
+  <form id="chat-form"><input id="chat-input" aria-label="Message" placeholder="Type a message…" maxlength="500" autocomplete="off"><button>Send</button></form>
+</section><div id="pad" aria-label="Walking pad"><i></i></div><footer><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Walk</span><span class="touch">Walking pad</span><span class="sep"></span><span id="camera-hint">Drag to orbit</span></footer><button id="reset">↺ &nbsp; Reset view</button></main>
+<section id="login-screen" aria-labelledby="login-title">
+  <form id="student-login" novalidate>
+    <div class="login-header">
+      <div class="login-brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 5l9 5.5"/>
+            <path d="M5 10.5V19h14v-8.5"/>
+            <path d="M9 10.5V19M15 10.5V19M3 19h18"/>
+          </svg>
+        </span>
+        <div class="login-brand-text">
+          <span class="login-eyebrow">Campus Explorer</span>
+          <strong>BCC Ano Campus</strong>
+        </div>
+      </div>
+      <h1 id="login-title">Student sign in</h1>
+      <p class="login-subtitle">Access the interactive 3D grounds and your class timetable.</p>
+    </div>
+
+    <div class="login-fields">
+      <div class="field">
+        <label for="login-id">Student ID</label>
+        <div class="input-wrap">
+          <svg class="field-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="15" height="11" rx="2"/>
+            <circle cx="7.5" cy="9.5" r="1.6"/>
+            <path d="M5.5 13c.5-1 1.2-1.5 2-1.5s1.5.5 2 1.5"/>
+            <path d="M11.5 8.5h3.5M11.5 11.5h2.5"/>
+          </svg>
+          <input id="login-id" name="id" placeholder="e.g. BCC-DEMO" autocomplete="username" required autocapitalize="characters" spellcheck="false">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="input-wrap">
+          <svg class="field-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="9" width="12" height="8" rx="2"/>
+            <path d="M7 9V6.5a3 3 0 0 1 6 0V9"/>
+          </svg>
+          <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button id="toggle-password" class="toggle-password" type="button" aria-label="Show password" aria-pressed="false">
+            <svg class="icon-eye" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 10s2.8-4.8 7.5-4.8S17.5 10 17.5 10s-2.8 4.8-7.5 4.8S2.5 10 2.5 10Z"/>
+              <circle cx="10" cy="10" r="2.2"/>
+            </svg>
+            <svg class="icon-eye-off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3l14 14"/>
+              <path d="M8.5 5.4A7.6 7.6 0 0 1 10 5.2c4.7 0 7.5 4.8 7.5 4.8a13.4 13.4 0 0 1-2.6 3.1"/>
+              <path d="M11.6 14.6A7.6 7.6 0 0 1 10 14.8c-4.7 0-7.5-4.8-7.5-4.8a13.4 13.4 0 0 1 3.2-3.6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="login-error" role="alert" hidden>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.5"/>
+        <path d="M10 6.5v4M10 13.5h.01"/>
+      </svg>
+      <span id="login-error-text"></span>
+    </div>
+
+    <button class="sign-in" type="submit">
+      <span class="btn-label">Sign in</span>
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/>
+      </svg>
+    </button>
+
+    <div class="login-divider" aria-hidden="true"><span>or preview campus</span></div>
+
+    <button id="fill-demo" type="button">
+      <span class="demo-copy">
+        <strong>Use demo credentials</strong>
+        <small>Prefills <code>BCC-DEMO</code> student account</small>
+      </span>
+      <span class="demo-pill">Fill</span>
+    </button>
+  </form>
+</section>
+<dialog id="student-account" aria-labelledby="schedule-title">
+  <form method="dialog"><button class="close-account" aria-label="Close schedule">×</button></form>
+  <small id="student-name"></small><h2 id="schedule-title">My schedule</h2>
+  <p>Sample timetable for the capstone demo</p>
+  <ul id="class-list"></ul><p id="account-status" role="status"></p>
+  <button id="logout">Sign out</button>
+</dialog><script type="module" src="/main.js"></script></body></html>
