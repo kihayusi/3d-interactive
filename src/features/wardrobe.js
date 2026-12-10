@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { applyAvatarAppearance } from './avatar-clothes.js';
+import { normalizeAvatarAppearance } from '../shared/avatar-appearance.js';
 
 const OUTFIT_PRESETS = {
   uniform: {
@@ -51,11 +53,6 @@ const OUTFIT_PRESETS = {
   },
 };
 
-const TOP_NAMES = ['polo', 'tshirt', 'hoodie', 'jacket', 'sweater'];
-const HAT_NAMES = ['cap', 'beanie'];
-const BAG_NAMES = ['backpack', 'satchel'];
-const GLASSES_NAMES = ['round', 'shades'];
-
 export function setupWardrobe(avatar, materials, stopWalking) {
   const dialog = document.querySelector('#wardrobe');
   const form = dialog.querySelector('form');
@@ -65,6 +62,7 @@ export function setupWardrobe(avatar, materials, stopWalking) {
   let storageKey = defaultStorageKey;
   const fields = [...form.querySelectorAll('[name]')];
   const defaults = new FormData(form);
+  let appearance;
 
   const studio = new T.Scene();
   studio.background = new T.Color(0xdce8db);
@@ -110,61 +108,13 @@ export function setupWardrobe(avatar, materials, stopWalking) {
 
   function save() {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(new FormData(form))));
+      localStorage.setItem(storageKey, JSON.stringify(appearance));
     } catch {}
   }
 
   function apply() {
-    for (const [slot, material] of Object.entries(materials)) {
-      if (form.elements[slot]) material.color.set(form.elements[slot].value);
-    }
-
-    const hairStyle = form.elements.style.value;
-    const topStyle = form.elements.top.value;
-    const bottomStyle = form.elements.bottom.value;
-    const hatStyle = form.elements.hat.value;
-    const bagStyle = form.elements.bag.value;
-    const glassesStyle = form.elements.glasses.value;
-
-    const showLongSleeve = topStyle === 'hoodie' || topStyle === 'sweater';
-    const showJacketSleeve = topStyle === 'jacket';
-
-    for (const character of [avatar, model]) {
-      const bob = character.getObjectByName('bob');
-      const bun = character.getObjectByName('bun');
-      if (bob) bob.visible = hairStyle === 'bob';
-      if (bun) bun.visible = hairStyle === 'bun';
-
-      for (const name of TOP_NAMES) {
-        const g = character.getObjectByName(`top-${name}`);
-        if (g) g.visible = topStyle === name;
-      }
-      for (const name of HAT_NAMES) {
-        const g = character.getObjectByName(`hat-${name}`);
-        if (g) g.visible = hatStyle === name;
-      }
-      for (const name of BAG_NAMES) {
-        const g = character.getObjectByName(`bag-${name}`);
-        if (g) g.visible = bagStyle === name;
-      }
-      for (const name of GLASSES_NAMES) {
-        const g = character.getObjectByName(`glasses-${name}`);
-        if (g) g.visible = glassesStyle === name;
-      }
-
-      const skirt = character.getObjectByName('bottom-skirt');
-      if (skirt) skirt.visible = bottomStyle === 'skirt';
-
-      character.traverse(part => {
-        if (part.name === 'longSleeve') part.visible = showLongSleeve;
-        else if (part.name === 'jacketSleeve') part.visible = showJacketSleeve;
-        else if (part.name === 'shortSleeveCap') part.visible = !showJacketSleeve;
-        else if (part.name === 'pantsLong') part.visible = bottomStyle === 'trousers';
-        else if (part.name === 'pantsShort') part.visible = bottomStyle === 'shorts';
-        else if (part.name === 'legSkin') part.visible = bottomStyle !== 'trousers';
-      });
-    }
-
+    appearance = normalizeAvatarAppearance(Object.fromEntries(new FormData(form)));
+    applyAvatarAppearance([avatar, model], materials, appearance);
     syncPresetHighlight();
     draw();
   }
@@ -179,9 +129,8 @@ export function setupWardrobe(avatar, materials, stopWalking) {
     if (!saved.top && saved.sleeves === 'long') saved.top = 'sweater';
 
     for (const field of fields) {
-      const fallback = field.name === 'style' && student?.avatarStyle
-        ? student.avatarStyle
-        : defaults.get(field.name);
+      const fallback = (field.name === 'style' ? student?.avatarStyle :
+        field.name === 'bottom' ? student?.avatarBottom : undefined) ?? defaults.get(field.name);
       const value = saved[field.name] ?? fallback;
       const valid = field.type === 'color'
         ? /^#[0-9a-f]{6}$/i.test(value)
@@ -241,5 +190,5 @@ export function setupWardrobe(avatar, materials, stopWalking) {
   });
 
   new ResizeObserver(draw).observe(portrait);
-  return loadAppearance;
+  return { loadAppearance, getAppearance: () => appearance };
 }

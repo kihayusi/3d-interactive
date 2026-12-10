@@ -1,5 +1,5 @@
 import { CanvasTexture, Sprite, SpriteMaterial, SRGBColorSpace, Vector3 } from 'three';
-import { createAvatar } from './avatar-clothes.js';
+import { applyAvatarAppearance, createAvatar } from './avatar-clothes.js';
 
 const REFRESH_MS = 1500;
 const EXPIRE_MS = 15000;
@@ -29,7 +29,7 @@ function makeNameTag(name) {
   return label;
 }
 
-export function setupCampusPresence(scene, readPose) {
+export function setupCampusPresence(scene, readPose, verifySession, updateChat) {
   const peers = new Map();
   const renderTarget = new Vector3();
   let studentId;
@@ -69,8 +69,11 @@ export function setupCampusPresence(scene, readPose) {
       peer.yaw = state.yaw;
       peer.floor = state.floor;
       peer.inside = state.inside;
-      peer.avatar.getObjectByName('bob').visible = state.hairstyle === 'bob';
-      peer.avatar.getObjectByName('bun').visible = state.hairstyle === 'bun';
+      const appearanceKey = JSON.stringify(state.appearance);
+      if (peer.appearanceKey !== appearanceKey) {
+        applyAvatarAppearance([peer.avatar], peer.wardrobeMaterials, state.appearance);
+        peer.appearanceKey = appearanceKey;
+      }
     }
 
     for (const [id, peer] of peers) {
@@ -81,7 +84,7 @@ export function setupCampusPresence(scene, readPose) {
 
   async function sync(run) {
     try {
-      const response = await fetch('/api/student/presence', {
+      const response = await fetch('/api/student/multiplayer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(readPose()),
@@ -89,16 +92,22 @@ export function setupCampusPresence(scene, readPose) {
       });
       if (run.signal.aborted) return;
       if (response.status === 401) {
-        run.abort();
         applySnapshot([]);
+        updateChat(null);
+        if (!await verifySession()) run.abort();
       } else if (response.ok) {
         const snapshot = await response.json();
-        if (!run.signal.aborted) applySnapshot(snapshot);
+        if (!run.signal.aborted) {
+          applySnapshot(snapshot.peers);
+          updateChat(snapshot);
+        }
+      } else {
+        updateChat(null);
       }
     } catch {
-      // The next heartbeat retries. Stale avatars are removed in update().
+      if (!run.signal.aborted) updateChat(null);
     } finally {
-      if (!run.signal.aborted) timer = setTimeout(() => sync(run), REFRESH_MS);
+      if (!run.signal.aborted) timer = setTimeout(() => sync(run), document.hidden ? 6000 : REFRESH_MS);
     }
   }
 
@@ -106,13 +115,15 @@ export function setupCampusPresence(scene, readPose) {
     clearTimeout(timer);
     controller?.abort();
     applySnapshot([]);
-    if (studentId && !document.hidden) {
+    if (studentId) {
       controller = new AbortController();
       void sync(controller);
     }
   }
 
-  document.addEventListener('visibilitychange', restart);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && studentId) restart();
+  });
 
   return {
     setStudent(student) {

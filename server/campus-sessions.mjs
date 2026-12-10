@@ -33,10 +33,18 @@ export function createCampusSessions(request, secretKey) {
       if (!token) return;
       await request(`campus_sessions?kind=eq.${kind}&token_hash=eq.${hashToken(token)}`, { method: 'DELETE' });
     },
-    async syncPresence(token, scope, pose) {
-      const response = await request('rpc/sync_campus_presence', {
+    async syncPresence(token, scope, pose, multiplayer) {
+      const rpc = multiplayer ? 'sync_campus_multiplayer' : 'sync_campus_presence';
+      const response = await request(`rpc/${rpc}`, {
         method: 'POST',
         body: JSON.stringify({ session_token_hash: hashToken(token), requested_scope: scope, next_pose: pose }),
+      });
+      return response.json();
+    },
+    async sendChat(token, scope, id, text) {
+      const response = await request('rpc/send_campus_message', {
+        method: 'POST',
+        body: JSON.stringify({ session_token_hash: hashToken(token), requested_scope: scope, message_id: id, message_text: text }),
       });
       return response.json();
     },

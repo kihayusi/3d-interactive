@@ -10,6 +10,7 @@ import { setupCampusAI } from './features/campus-ai.js';
 import { buildFrontEntrance } from './campus/front-entrance.js';
 import {setupStudentLogin} from './features/student-login.js';
 import {setupCampusPresence} from './features/campus-presence.js';
+import {setupCampusChat} from './features/campus-chat.js';
 import {setupWardrobe} from './features/wardrobe.js';
 import { createAvatar } from './features/avatar-clothes.js';
 import { createCampusCats } from './campus/cats.js';
@@ -27,7 +28,7 @@ const world = document.querySelector('#world');
 const renderer = new T.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.shadowMap.type=T.PCFShadowMap;
 world.append(renderer.domElement);
 const scene=new T.Scene();
 scene.background=new T.Color(0xd4e7f2);
@@ -281,10 +282,8 @@ resize();reset();window.addEventListener('resize',resize);
 document.querySelector('#reset').onclick=reset;
 document.querySelector('#help').onclick=()=>{const tips=document.querySelector('#tips');tips.hidden=!tips.hidden;};
 const keys=new Set(), axis=new T.Vector2();
-const loadAvatarAppearance=setupWardrobe(avatar,wardrobeMaterials,()=>{keys.clear();axis.set(0,0);});
+const wardrobe=setupWardrobe(avatar,wardrobeMaterials,()=>{keys.clear();axis.set(0,0);});
 const chatInput=document.querySelector('#chat-input');
-const chatForm=document.querySelector('#chat-form');
-const messages=document.querySelector('#messages');
 const bubble=document.querySelector('#speech-bubble');
 const bubbleAnchor=new T.Vector3();
 let bubbleUntil=0;
@@ -302,28 +301,24 @@ function positionBubble(view,time){
   bubble.style.opacity=Math.min(1,(bubbleUntil-time)/400);
 }
 chatInput.addEventListener('focus',()=>keys.clear());
-chatForm.addEventListener('submit',event=>{
-  event.preventDefault();
-  const message=chatInput.value.trim();
-  if(!message)return;
-  const row=document.createElement('p');
-  const sender=document.createElement('strong');
-  sender.textContent='You ';
-  row.append(sender,document.createTextNode(message));
-  messages.append(row);
-  bubble.textContent=message;
-  bubbleUntil=performance.now()+Math.min(15000,4500+message.length*40);
-  messages.scrollTop=messages.scrollHeight;
-  chatInput.value='';
-  chatInput.focus();
+const campusChat=setupCampusChat({
+  form:document.querySelector('#chat-form'),
+  input:chatInput,
+  messages:document.querySelector('#messages'),
+  status:document.querySelector('#chat-status'),
+  showSpeechBubble(message){
+    bubble.textContent=message;
+    bubbleUntil=performance.now()+Math.min(15000,4500+message.length*40);
+  },
+  verifySession:()=>verifyStudentSession(),
 });
 chatInput.addEventListener('keydown',event=>{
   if(event.key==='Escape')chatInput.blur();
   event.stopPropagation();
 });
 const movementKeys=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
-window.addEventListener('keydown',e=>{if(world.inert || document.querySelector('dialog[open]'))return;const k=e.key.toLowerCase();if(movementKeys.includes(k)){keys.add(k);e.preventDefault();}});
-window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('keydown',e=>{if(world.inert || document.querySelector('dialog[open]'))return;const k=e.key?.toLowerCase();if(movementKeys.includes(k)){keys.add(k);e.preventDefault();}});
+window.addEventListener('keyup',e=>keys.delete(e.key?.toLowerCase()));
 window.addEventListener('blur',()=>{keys.clear();axis.set(0,0);});
 const pad=document.querySelector('#pad');
 function setPad(e){const r=pad.getBoundingClientRect();axis.set((e.clientX-r.left-r.width/2)/34,(e.clientY-r.top-r.height/2)/34).clampLength(0,1);pad.firstChild.style.transform='translate('+axis.x*27+'px,'+axis.y*27+'px)';}
@@ -373,10 +368,9 @@ function getAvatarContext(){
   const inside=isIndoors(avatar.position);
   return {x,y,z,floor:inside?currentFloor:0,inside};
 }
-const hairStylePicker=document.querySelector('#wardrobe [name="style"]');
 const campusPresence=setupCampusPresence(scene,()=>({
-  ...getAvatarContext(), yaw:avatar.rotation.y, hairstyle:hairStylePicker.value,
-}));
+  ...getAvatarContext(), yaw:avatar.rotation.y, appearance:wardrobe.getAppearance(),
+}),()=>verifyStudentSession(),campusChat.update);
 const campusAI=setupCampusAI({
   directory:campusDirectory,
   getAvatarContext,
@@ -455,11 +449,9 @@ renderer.setAnimationLoop(time=>{
  if(inside)bubble.hidden=true; else positionBubble(view,time);
 });
 
-setupStudentLogin(()=>{
+const verifyStudentSession=setupStudentLogin(()=>{
   keys.clear();
   axis.set(0,0);
-  messages.replaceChildren();
-  chatInput.value='';
   bubbleUntil=0;
   bubble.hidden=true;
   document.querySelector('#tips').hidden=true;
@@ -472,6 +464,7 @@ setupStudentLogin(()=>{
   if(match)roomFinder.selectDestination(match);
   else roomFinder.open();
 },student=>{
-  loadAvatarAppearance(student);
+  wardrobe.loadAppearance(student);
+  campusChat.setStudent(student);
   campusPresence.setStudent(student);
 });

@@ -29,7 +29,7 @@ A browser-native, walkable 3D digital twin of the actual BCC Ano Campus grounds 
 - **Implemented features:** Student sign-in gate (`/api/student/*` via Vite middleware), 3D campus grounds and multi-floor interiors, outdoor orbit and indoor eye-level camera views, campus directory, room finder, destination guide, avatar wardrobe customizer, campus chat with avatar speech bubbles, and student timetable modal. Campus content, assistant settings, and logs persist in Supabase.
 - **Capstone demo scope:** `BCC-DEMO` and `BCC-DEMO-GIRL` share a sample class timetable and the demo password `CampusDemo1`. They are capstone demo accounts.
 - **Performance & compatibility:** Must remain responsive over a live Three.js WebGL canvas on both desktop and mobile viewports.
-- **Shared campus:** Signed-in students can see each other's avatars outdoors and on the same indoor floor. Presence shares each student's demo name, hairstyle, and campus position while the tab is active. It refreshes about every 1.5 seconds and expires after 15 seconds without an update.
+- **Shared campus:** Signed-in students can chat across campus and see each other's names, movements, and current outfits outdoors or on the same indoor floor. Updates refresh about every 1.5 seconds in an active tab. Local development and the live deployment share the same campus when connected to the same Supabase project.
 
 ## Brand Commitments
 

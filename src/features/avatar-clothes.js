@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { AVATAR_STYLES } from '../shared/avatar-appearance.js';
 
 const sphereGeo = new T.SphereGeometry(1, 18, 14);
 const boxGeo = new T.BoxGeometry(1, 1, 1);
@@ -229,4 +230,34 @@ export function createAvatar() {
   addMesh(boxGeo, frameMat, 0, 1.51, 0.42, 0.13, 0.028, 0.024, glassesShades);
 
   return { avatar, legs, wardrobeMaterials };
+}
+
+export function applyAvatarAppearance(characters, materials, appearance) {
+  for (const [slot, material] of Object.entries(materials)) {
+    material.color.set(appearance[slot]);
+  }
+
+  const sleeves = appearance.top === 'hoodie' || appearance.top === 'sweater';
+  const jacket = appearance.top === 'jacket';
+  for (const character of characters) {
+    character.getObjectByName('bob').visible = appearance.style === 'bob';
+    character.getObjectByName('bun').visible = appearance.style === 'bun';
+
+    for (const slot of ['top', 'hat', 'bag', 'glasses']) {
+      for (const option of AVATAR_STYLES[slot]) {
+        const group = character.getObjectByName(`${slot}-${option}`);
+        if (group) group.visible = appearance[slot] === option;
+      }
+    }
+
+    character.getObjectByName('bottom-skirt').visible = appearance.bottom === 'skirt';
+    character.traverse(part => {
+      if (part.name === 'longSleeve') part.visible = sleeves;
+      else if (part.name === 'jacketSleeve') part.visible = jacket;
+      else if (part.name === 'shortSleeveCap') part.visible = !jacket;
+      else if (part.name === 'pantsLong') part.visible = appearance.bottom === 'trousers';
+      else if (part.name === 'pantsShort') part.visible = appearance.bottom === 'shorts';
+      else if (part.name === 'legSkin') part.visible = appearance.bottom !== 'trousers';
+    });
+  }
 }
