@@ -491,7 +491,7 @@ export function setupCampusAI({
       return;
     }
     if (
-      event.key.toLowerCase() === 'k' &&
+      event.key?.toLowerCase() === 'k' &&
       !event.ctrlKey &&
       !event.metaKey &&
       !event.altKey &&

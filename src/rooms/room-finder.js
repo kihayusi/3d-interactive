@@ -258,7 +258,7 @@ export function setupRoomFinder({ directory, guide, getAvatarState, onTravel, on
     const activeTag = document.activeElement?.tagName;
     const typing = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
 
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    if ((event.ctrlKey || event.metaKey) && event.key?.toLowerCase() === 'k') {
       event.preventDefault();
       if (dialog.open) close();
       else open();

@@ -13,19 +13,21 @@
   box-shadow: 0 4px 18px #0000001a;
 }
 #chat-form { display: flex; align-items: center; gap: 8px; }
+#chat-status { margin: 0 0 6px; color: #285646; font-size: 13px; line-height: 18px; }
 #messages { max-height: min(16dvh, 108px); overflow-y: auto; overflow-wrap: anywhere; font-size: 13px; }
 #messages p { margin: 0 0 7px; }
 #chat-input { flex: 1; min-width: 0; border: 1px solid #b8c8ba; border-radius: 9px; padding: 8px; font: inherit; font-size: 16px; }
 #chat-form button { padding: 9px 14px; background: #174d3e; color: white; font-size: 14px; border: 0; border-radius: 9px; }
+#chat-form button:disabled { opacity: .65; cursor: wait; }
 @media (max-width: 960px) {
   .chat { bottom: 65px; }
 }
 @media (pointer: coarse) and (max-width: 960px) {
   .chat { bottom: 10px; }
-  #reset { bottom: 104px; }
-  #pad { bottom: 154px; }
-  main:has(#messages p) #reset { bottom: calc(104px + min(16dvh, 108px)); }
-  main:has(#messages p) #pad { bottom: calc(154px + min(16dvh, 108px)); }
+  #reset { bottom: 128px; }
+  #pad { bottom: 178px; }
+  main:has(#messages p) #reset { bottom: calc(128px + min(16dvh, 108px)); }
+  main:has(#messages p) #pad { bottom: calc(178px + min(16dvh, 108px)); }
 }
 
 #speech-bubble {

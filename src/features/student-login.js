@@ -16,8 +16,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
   const accountBtn=document.querySelector('#account-button');
   const headerLogout=document.querySelector('#header-logout');
   const guestBtn=document.querySelector('#guest-login');
-  let active=false;
-  let isGuest=false;
+  let currentStudent=null;
 
   function setPasswordVisible(visible){
     passwordInput.type=visible?'text':'password';
@@ -33,8 +32,9 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
     if(submitLabel)submitLabel.textContent=label;
   }
   function setStudent(student){
-    active=Boolean(student);
-    isGuest=Boolean(student?.guest);
+    currentStudent=student;
+    const active=Boolean(student);
+    const isGuest=Boolean(student?.guest);
     document.body.classList.toggle('signed-out',!active);
     world.inert=header.inert=!active;
     screen.hidden=active;
@@ -69,11 +69,22 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
       error.classList.add('shake');
     }
   }
-  async function checkSession(){
+  async function checkSession(verifyExisting=false){
+    const previous=currentStudent;
+    if(verifyExisting && (!previous || previous.guest))return false;
     const response=await fetch('/api/student/session');
-    if(response.ok)setStudent(await response.json());
-    else if(response.status===401)setStudent(null);
-    else throw new Error('Session lookup failed');
+    const student=response.ok?await response.json():null;
+    if(previous!==currentStudent)return false;
+    if(student){
+      if(previous?.id!==student.id)setStudent(student);
+      return true;
+    }
+    if(response.status===401){
+      setStudent(null);
+      if(verifyExisting)loginError('Your session ended. Sign in again.');
+      return false;
+    }
+    throw new Error('Session lookup failed');
   }
 
   submit.disabled=true;
@@ -149,7 +160,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
       if(response.status===401){setStudent(null);return;}
       if(!response.ok)throw new Error();
       const entries=await response.json();
-      if(!active || !account.open)return;
+      if(!currentStudent || !account.open)return;
       for(const entry of entries){
         const row=document.createElement('li');
         const info=document.createElement('div');
@@ -178,7 +189,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
     }catch{status.textContent='Could not load your timetable. Reopen Schedule to retry.';}
   };
   async function handleLogout(triggerBtn){
-    if(isGuest){
+    if(currentStudent?.guest){
       loginError('');
       setStudent(null);
       return;
@@ -198,9 +209,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
   for(const btn of [document.querySelector('#logout'),headerLogout]){
     if(btn)btn.onclick=()=>handleLogout(btn);
   }
-  window.addEventListener('focus',()=>{
-    if(active && !isGuest)fetch('/api/student/session').then(response=>{
-      if(response.status===401)setStudent(null);
-    }).catch(()=>{});
-  });
+  const verifySession=()=>checkSession(true);
+  window.addEventListener('focus',()=>verifySession().catch(()=>{}));
+  return verifySession;
 }

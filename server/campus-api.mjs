@@ -7,6 +7,7 @@ import { createCampusStore } from './campus-store.mjs';
 import { CampusStoreError, createSupabaseRequest } from './supabase.mjs';
 
 import { ROOM_LAYOUTS, isModeledClassroom } from '../src/shared/room-layouts.js';
+import { AVATAR_STYLES, normalizeAvatarAppearance } from '../src/shared/avatar-appearance.js';
 
 const STOREY_HEIGHT = 2.5 * 1.45; // Matches main.js (3.625)
 
@@ -14,7 +15,7 @@ const STOREY_HEIGHT = 2.5 * 1.45; // Matches main.js (3.625)
 // STUDENT AUTH (existing capstone demo flow)
 // =========================================================================
 const demoStudent = { id: 'BCC-DEMO', name: 'Demo Student' };
-const demoGirl = { id: 'BCC-DEMO-GIRL', name: 'Mia (Demo)', avatarStyle: 'bob' };
+const demoGirl = { id: 'BCC-DEMO-GIRL', name: 'Mia (Demo)', avatarStyle: 'bob', avatarBottom: 'skirt' };
 const students = new Map([[demoStudent.id, demoStudent], [demoGirl.id, demoGirl]]);
 const timetable = [
   { day: 'Monday', time: '08:00–09:30', subject: 'Introduction to Computing', room: 'DEMO-101' },
@@ -354,13 +355,16 @@ async function readJsonBody(req, maxBytes = 65536) {
   if (req.headers['content-type']?.split(';')[0]?.trim() !== 'application/json') {
     return { errorCode: 415 };
   }
-  let body = '';
+  const chunks = [];
+  let length = 0;
   for await (const chunk of req) {
-    body += chunk;
-    if (body.length > maxBytes) return { errorCode: 413 };
+    const bytes = Buffer.from(chunk);
+    length += bytes.length;
+    if (length > maxBytes) return { errorCode: 413 };
+    chunks.push(bytes);
   }
   try {
-    return { data: JSON.parse(body || '{}') };
+    return { data: JSON.parse(Buffer.concat(chunks, length).toString('utf8') || '{}') };
   } catch {
     return { errorCode: 400 };
   }
@@ -408,9 +412,7 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
     createInitialStore: () => createInitialStore(adminId),
   });
   const sessions = createCampusSessions(request, secretKey);
-  const presenceScope = vercel
-    ? (env.VERCEL_ENV === 'preview' ? env.VERCEL_URL || 'preview' : 'production')
-    : 'local';
+  const presenceScope = vercel && env.VERCEL_ENV === 'preview' ? env.VERCEL_URL || 'preview' : 'production';
 
   function makeCookieHeader(req, name, value, maxAgeSeconds) {
     const secure = vercel || req.socket?.encrypted;
@@ -539,25 +541,54 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
         res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_session', '', 0));
         return reply(200, {});
       }
-      if (req.method === 'POST' && pathname === '/api/student/presence') {
+      const multiplayer = pathname === '/api/student/multiplayer';
+      if (req.method === 'POST' && (multiplayer || pathname === '/api/student/presence')) {
         if (!token) return reply(401, {});
-        const parsed = await readJsonBody(req, 1024);
+        const parsed = await readJsonBody(req, 2048);
         if (parsed.errorCode) return reply(parsed.errorCode, { error: 'Invalid presence payload.' });
-        const { x, y, z, yaw, floor, inside, hairstyle } = parsed.data ?? {};
+        const { x, y, z, yaw, floor, inside, appearance, hairstyle = appearance?.style } = parsed.data ?? {};
         if (![x, y, z, yaw].every(Number.isFinite) || Math.abs(x) > 256 || Math.abs(z) > 256 ||
             y < -2 || y > 20 || !Number.isInteger(floor) || floor < 0 || floor > 3 ||
             typeof inside !== 'boolean' || (!inside && floor !== 0) ||
-            !['short', 'bob', 'bun'].includes(hairstyle)) {
+            !AVATAR_STYLES.style.includes(hairstyle)) {
           return reply(400, { error: 'Invalid avatar position or appearance.' });
         }
-        const peers = await sessions.syncPresence(token, presenceScope, {
+        const snapshot = await sessions.syncPresence(token, presenceScope, {
           x, y, z, yaw: Math.atan2(Math.sin(yaw), Math.cos(yaw)), floor, inside, hairstyle,
-        });
-        if (!peers) return reply(401, {});
-        return reply(200, peers.flatMap(({ player_id, account_id, pose }) => {
+          ...(multiplayer ? { appearance: normalizeAvatarAppearance({ ...appearance, style: hairstyle }) } : {}),
+        }, multiplayer);
+        if (!snapshot) return reply(401, {});
+        const peers = (multiplayer ? snapshot.peers : snapshot).flatMap(({ player_id, account_id, pose }) => {
           const peer = students.get(account_id);
-          return peer ? [{ id: player_id, name: peer.name, ...pose }] : [];
-        }));
+          if (!peer) return [];
+          const result = { id: player_id, name: peer.name, ...pose };
+          if (multiplayer && !pose.appearance) {
+            result.appearance = normalizeAvatarAppearance({ style: pose.hairstyle, bottom: peer.avatarBottom });
+          }
+          return [result];
+        });
+        if (!multiplayer) return reply(200, peers);
+
+        const messages = snapshot.messages.flatMap(({ id, account_id, content, is_mine }) => {
+          const sender = students.get(account_id);
+          return sender ? [{ id, name: sender.name, text: content, mine: is_mine }] : [];
+        });
+        return reply(200, { peers, messages, online: snapshot.online });
+      }
+      if (req.method === 'POST' && pathname === '/api/student/chat') {
+        if (!token) return reply(401, {});
+        const parsed = await readJsonBody(req, 4096);
+        if (parsed.errorCode) return reply(parsed.errorCode, { error: 'Invalid chat message.' });
+        const { id, text } = parsed.data ?? {};
+        const message = typeof text === 'string' ? text.trim() : '';
+        if (typeof id !== 'string' || !/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i.test(id) ||
+            !message || message.length > 500 || /\x00/.test(message)) {
+          return reply(400, { error: 'Enter a message of up to 500 characters.' });
+        }
+        const status = await sessions.sendChat(token, presenceScope, id, message);
+        if (status === 401) return reply(401, {});
+        if (status === 429) return reply(429, { error: 'Wait a moment before sending another message.' });
+        return reply(status, { ok: true });
       }
       const session = await sessions.get('student', token);
       const student = students.get(session?.account_id);
