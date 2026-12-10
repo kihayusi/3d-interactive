@@ -1,7 +1,10 @@
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { isIP } from 'node:net';
 import { createCampusDirectory } from '../src/shared/campus-directory.js';
 import { askCampusAI, DEFAULT_AI_CONFIG, normalizeAiConfig } from './campus-ai-engine.mjs';
-import { CampusStoreError, createCampusStore } from './campus-store.mjs';
+import { createCampusSessions } from './campus-sessions.mjs';
+import { createCampusStore } from './campus-store.mjs';
+import { CampusStoreError, createSupabaseRequest } from './supabase.mjs';
 
 import { ROOM_LAYOUTS, isModeledClassroom } from '../src/shared/room-layouts.js';
 
@@ -367,10 +370,6 @@ function getCookie(req, name) {
   return new RegExp(`(?:^|;\\s*)${escaped}=([\\da-f]{64})(?:;|$)`).exec(req.headers.cookie || '')?.[1];
 }
 
-function makeCookieHeader(req, name, value, maxAgeSeconds) {
-  return `${name}=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAgeSeconds}${req.socket.encrypted ? '; Secure' : ''}`;
-}
-
 function sanitizeString(value, maxLen = 500) {
   return String(value ?? '').trim().slice(0, maxLen);
 }
@@ -388,53 +387,56 @@ function sanitizeList(value) {
 // =========================================================================
 // MAIN MIDDLEWARE FACTORY
 // =========================================================================
-export function createCampusApiMiddleware(env = process.env) {
+export function createCampusApiMiddleware(env = process.env, { vercel = false } = {}) {
   const adminId = (env.BCC_ADMIN_ID || 'BCC-ADMIN').trim().toUpperCase();
   const adminSalt = randomBytes(16);
   const adminHash = env.BCC_ADMIN_PASSWORD ? scryptSync(env.BCC_ADMIN_PASSWORD, adminSalt, 64) : null;
+  const secretKey = env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY;
+  const adminSessionAccount = adminHash
+    ? createHmac('sha256', secretKey || '').update(JSON.stringify([adminId, env.BCC_ADMIN_PASSWORD])).digest('hex')
+    : null;
   const adminProfile = {
     id: adminId,
     name: 'Campus Administrator',
     role: 'System Administrator',
     department: 'Office of Campus Information & Digital Services',
   };
+  const request = createSupabaseRequest({ url: env.SUPABASE_URL, secretKey });
   const openCampusStore = createCampusStore({
-    url: env.SUPABASE_URL,
-    secretKey: env.SUPABASE_SECRET_KEY,
+    request,
     createInitialStore: () => createInitialStore(adminId),
   });
-  const studentSessions = new Map();
-  const adminSessions = new Map();
-  const loginAttempts = new Map(); // ip -> { count, resetAt }
+  const sessions = createCampusSessions(request, secretKey);
 
-  function verifyAdminPassword(candidate) {
-    return adminHash && candidate && timingSafeEqual(scryptSync(candidate, adminSalt, 64), adminHash);
+  function makeCookieHeader(req, name, value, maxAgeSeconds) {
+    const secure = vercel || req.socket?.encrypted;
+    return `${name}=${value}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAgeSeconds}${secure ? '; Secure' : ''}`;
   }
 
-  function checkRateLimit(ip) {
-    const now = Date.now();
-    const record = loginAttempts.get(ip);
-    if (!record || record.resetAt <= now) {
-      return { blocked: false };
-    }
-    if (record.count >= 6) {
-      return { blocked: true, retryAfterSec: Math.ceil((record.resetAt - now) / 1000) };
-    }
-    return { blocked: false };
-  }
+  async function signInAdmin(req, res, id, password, unified = false) {
+    const invalid = [401, unified ? {} : { error: 'Invalid Administrator ID or password.' }];
+    if (!adminHash) return invalid;
 
-  function recordFailedAttempt(ip) {
-    const now = Date.now();
-    const record = loginAttempts.get(ip);
-    if (!record || record.resetAt <= now) {
-      loginAttempts.set(ip, { count: 1, resetAt: now + 5 * 60 * 1000 });
-    } else {
-      record.count += 1;
+    const forwardedIp = vercel ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '';
+    const clientIp = isIP(forwardedIp) ? forwardedIp : req.socket?.remoteAddress || 'local';
+    const retryAfter = await sessions.claimAdminAttempt(clientIp);
+    if (retryAfter > 0) {
+      return [429, { error: `Too many failed sign-in attempts. Try again in ${retryAfter}s.` }];
     }
-  }
+    if (id !== adminId || !password || !timingSafeEqual(scryptSync(password, adminSalt, 64), adminHash)) return invalid;
 
-  function clearFailedAttempts(ip) {
-    loginAttempts.delete(ip);
+    await sessions.clearAdminAttempts(clientIp);
+    const { store, saveStore } = await openCampusStore();
+    appendAudit(store, adminId, 'LOGIN', 'Authentication', unified
+      ? 'Administrator signed in via unified login portal.'
+      : 'Administrator signed in securely.');
+    await saveStore();
+
+    const maxAge = 4 * 3600;
+    const expiresAt = new Date(Date.now() + maxAge * 1000).toISOString();
+    const token = await sessions.start('admin', adminSessionAccount, getCookie(req, 'bcc_admin_session'), expiresAt);
+    res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_admin_session', token, maxAge));
+    return [200, { ...adminProfile, expiresAt, ...(unified ? { role: 'admin', redirect: '/admin' } : {}) }];
   }
 
   async function handle(req, res, next) {
@@ -453,8 +455,6 @@ export function createCampusApiMiddleware(env = process.env) {
       res.writeHead(code, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify(data));
     };
-
-    const now = Date.now();
 
     // -----------------------------------------------------------------------
     // 1. PUBLIC ENDPOINTS (3D Campus Explorer & AI Campus Assistant)
@@ -476,12 +476,9 @@ export function createCampusApiMiddleware(env = process.env) {
       const { store, saveStore } = await openCampusStore();
 
       // Resolve logged-in student session securely from HttpOnly cookie (if signed in)
-      const sToken = getCookie(req, 'bcc_session');
-      const sSession = studentSessions.get(sToken);
-      if (sSession && sSession.until <= now) studentSessions.delete(sToken);
-      const activeStudentId = studentSessions.get(sToken)?.id;
-      const activeStudent = activeStudentId ? student : null;
-      const activeTimetable = activeStudentId ? schedules.get(activeStudentId) || null : null;
+      const session = await sessions.get('student', getCookie(req, 'bcc_session'));
+      const activeStudent = session?.account_id === student.id ? student : null;
+      const activeTimetable = activeStudent ? schedules.get(student.id) : null;
 
       const question = sanitizeString(parsed.data?.question, 500);
       const result = askCampusAI(store, question, {
@@ -512,9 +509,6 @@ export function createCampusApiMiddleware(env = process.env) {
     // -----------------------------------------------------------------------
     if (pathname.startsWith('/api/student/')) {
       const token = getCookie(req, 'bcc_session');
-      const session = studentSessions.get(token);
-      if (session && session.until <= now) studentSessions.delete(token);
-      const account = studentSessions.get(token)?.id;
 
       if (req.method === 'POST' && pathname === '/api/student/login') {
         const parsed = await readJsonBody(req, 2048);
@@ -522,52 +516,29 @@ export function createCampusApiMiddleware(env = process.env) {
         const credentials = parsed.data;
         const submittedId = sanitizeString(credentials?.id, 64).toUpperCase();
         const submittedPassword = String(credentials?.password ?? '');
-        const clientIp = req.socket?.remoteAddress || 'local';
-
         // Check if this is an Administrator signing in via the unified login screen
         if (submittedId === adminId) {
-          const limit = checkRateLimit(clientIp);
-          if (limit.blocked) {
-            return reply(429, { error: `Too many failed sign-in attempts. Try again in ${limit.retryAfterSec}s.` });
-          }
-          if (!verifyAdminPassword(submittedPassword)) {
-            recordFailedAttempt(clientIp);
-            return reply(401, {});
-          }
-          clearFailedAttempts(clientIp);
-          const { store, saveStore } = await openCampusStore();
-          appendAudit(store, adminProfile.id, 'LOGIN', 'Authentication', 'Administrator signed in via unified login portal.');
-          await saveStore();
-
-          for (const [key, item] of adminSessions) if (item.until <= now) adminSessions.delete(key);
-          const prevAdminToken = getCookie(req, 'bcc_admin_session');
-          const newAdminToken = randomBytes(32).toString('hex');
-          adminSessions.delete(prevAdminToken);
-          const expiresAt = now + 4 * 3600000;
-          adminSessions.set(newAdminToken, { ...adminProfile, until: expiresAt });
-
-          res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_admin_session', newAdminToken, 4 * 3600));
-          return reply(200, { ...adminProfile, role: 'admin', redirect: '/admin', expiresAt: new Date(expiresAt).toISOString() });
+          return reply(...await signInAdmin(req, res, submittedId, submittedPassword, true));
         }
 
         if (submittedId !== student.id || submittedPassword !== 'CampusDemo1') {
           return reply(401, {});
         }
-        for (const [key, item] of studentSessions) if (item.until <= now) studentSessions.delete(key);
-        const key = randomBytes(32).toString('hex');
-        studentSessions.delete(token);
-        studentSessions.set(key, { id: student.id, until: now + 8 * 3600000 });
-        res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_session', key, 8 * 3600));
+        const maxAge = 8 * 3600;
+        const expiresAt = new Date(Date.now() + maxAge * 1000).toISOString();
+        const key = await sessions.start('student', student.id, token, expiresAt);
+        res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_session', key, maxAge));
         return reply(200, { ...student, role: 'student' });
       }
       if (req.method === 'POST' && pathname === '/api/student/logout') {
-        studentSessions.delete(token);
+        await sessions.revoke('student', token);
         res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_session', '', 0));
         return reply(200, {});
       }
-      if (!account) return reply(401, {});
+      const session = await sessions.get('student', token);
+      if (session?.account_id !== student.id) return reply(401, {});
       if (req.method === 'GET' && pathname === '/api/student/session') return reply(200, student);
-      if (req.method === 'GET' && pathname === '/api/student/schedule') return reply(200, schedules.get(account));
+      if (req.method === 'GET' && pathname === '/api/student/schedule') return reply(200, schedules.get(student.id));
       return reply(404, {});
     }
 
@@ -576,45 +547,23 @@ export function createCampusApiMiddleware(env = process.env) {
     // -----------------------------------------------------------------------
     if (pathname.startsWith('/api/admin/')) {
       const token = getCookie(req, 'bcc_admin_session');
-      const session = adminSessions.get(token);
-      if (session && session.until <= now) adminSessions.delete(token);
-      const activeAdmin = adminSessions.get(token);
-      const clientIp = req.socket?.remoteAddress || 'local';
 
       // Login
       if (req.method === 'POST' && pathname === '/api/admin/login') {
-        const limit = checkRateLimit(clientIp);
-        if (limit.blocked) {
-          return reply(429, { error: `Too many failed sign-in attempts. Try again in ${limit.retryAfterSec}s.` });
-        }
         const parsed = await readJsonBody(req, 2048);
         if (parsed.errorCode) return reply(parsed.errorCode, { error: 'Invalid JSON request' });
 
         const submittedId = sanitizeString(parsed.data?.id, 64).toUpperCase();
         const submittedPassword = String(parsed.data?.password ?? '');
-        if (submittedId !== adminId || !verifyAdminPassword(submittedPassword)) {
-          recordFailedAttempt(clientIp);
-          return reply(401, { error: 'Invalid Administrator ID or password.' });
-        }
-
-        clearFailedAttempts(clientIp);
-        const { store, saveStore } = await openCampusStore();
-        appendAudit(store, adminProfile.id, 'LOGIN', 'Authentication', 'Administrator signed in securely.');
-        await saveStore();
-
-        for (const [key, item] of adminSessions) if (item.until <= now) adminSessions.delete(key);
-        const newToken = randomBytes(32).toString('hex');
-        adminSessions.delete(token);
-        const expiresAt = now + 4 * 3600000;
-        adminSessions.set(newToken, { ...adminProfile, until: expiresAt });
-
-        res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_admin_session', newToken, 4 * 3600));
-        return reply(200, { ...adminProfile, expiresAt: new Date(expiresAt).toISOString() });
+        return reply(...await signInAdmin(req, res, submittedId, submittedPassword));
       }
+
+      const session = adminSessionAccount ? await sessions.get('admin', token) : null;
+      const activeAdmin = session && session.account_id === adminSessionAccount ? adminProfile : null;
 
       // Logout
       if (req.method === 'POST' && pathname === '/api/admin/logout') {
-        adminSessions.delete(token);
+        await sessions.revoke('admin', token);
         res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_admin_session', '', 0));
         if (activeAdmin) {
           try {
@@ -639,7 +588,7 @@ export function createCampusApiMiddleware(env = process.env) {
           name: activeAdmin.name,
           role: activeAdmin.role,
           department: activeAdmin.department,
-          expiresAt: new Date(activeAdmin.until).toISOString(),
+          expiresAt: new Date(session.expires_at).toISOString(),
         });
       }
 
