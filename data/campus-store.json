@@ -1,0 +1,5191 @@
+{
+  "version": 1,
+  "campusInfo": {
+    "campusName": "BCC Ano Campus",
+    "institutionName": "Binalatongan Community College",
+    "tagline": "Interactive 3D Wayfinding & Campus Information Hub",
+    "address": "Brgy. Ano, San Carlos City, Pangasinan, Philippines",
+    "operatingHours": "Monday – Saturday, 07:00 AM – 08:00 PM",
+    "officeHours": "Monday – Friday, 08:00 AM – 05:00 PM (Administrative Offices)",
+    "contactEmail": "info@bcc-ano.edu.ph",
+    "contactPhone": "(075) 632-0148 (Demo Directory)",
+    "emergencyHotline": "Campus Security Desk · Ground Floor Lobby (GRD-1W / GRD-1E)",
+    "overview": "Binalatongan Community College — Ano Campus serves incoming and current college students with four floors of academic classrooms, specialized IT computer laboratories, executive and student service offices, and outdoor athletic courts.",
+    "announcementEnabled": true,
+    "announcementTitle": "Campus Explorer Notice",
+    "announcementText": "Welcome to BCC Ano Campus! Use Find Room (/) or ask the AI Campus Assistant to get verified room directions and campus information.",
+    "updatedAt": "2026-12-08T11:12:56.057Z",
+    "updatedBy": "BCC-ADMIN"
+  },
+  "buildings": [
+    {
+      "id": "bldg-main-record",
+      "code": "BLDG-MAIN",
+      "name": "Main Academic Building",
+      "floors": 4,
+      "wingCount": 2,
+      "status": "open",
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "accessibility": "Step-free PWD Access Ramps on both West and East front portico sides; central and wing stairwells serve 1F–4F.",
+      "description": "Primary four-storey academic and administrative edifice of BCC Ano Campus containing 56 lecture classrooms (101–414), executive offices, employee work areas, and three computer laboratories (2F–4F).",
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "bldg-sports-grounds",
+      "code": "GROUNDS-SPORTS",
+      "name": "Campus Sports Grounds",
+      "floors": 1,
+      "wingCount": 1,
+      "status": "open",
+      "hours": "Mon–Sat, 06:30 AM – 07:00 PM",
+      "accessibility": "Level outdoor walkways from the main promenade to the South Sports Area.",
+      "description": "Open-air athletic complex south of the Main Academic Building featuring full-size Badminton, Volleyball, and Basketball courts for PE classes and student athletics.",
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "bldg-front-plaza",
+      "code": "GROUNDS-PLAZA",
+      "name": "Front Portico & Campus Grounds",
+      "floors": 1,
+      "wingCount": 1,
+      "status": "open",
+      "hours": "Daily, 06:00 AM – 08:30 PM",
+      "accessibility": "Paved central plaza with dual PWD ramps and shaded bench seating.",
+      "description": "Landscaped campus approach leading to the Main Entrance & Portico, framed by shaded benches, greenery, and campus signage.",
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    }
+  ],
+  "locations": [
+    {
+      "id": "bldg-main",
+      "code": "BLDG-MAIN",
+      "shortCode": "MAIN",
+      "name": "Main Academic Building",
+      "category": "building",
+      "building": "BCC Ano Campus",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "Central Campus",
+      "indoor": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 5.5
+      },
+      "entry": {
+        "x": 0,
+        "y": 0,
+        "z": 8.5
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "main building",
+        "academic building",
+        "bcc",
+        "school building",
+        "main"
+      ],
+      "keywords": [
+        "building",
+        "campus",
+        "four-storey",
+        "facade",
+        "academic"
+      ],
+      "description": "Four-storey central academic hub of Binalatongan Community College (Ano Campus), housing 56 classrooms, administrative offices, three computer laboratories, lounges, and accessible entrances.",
+      "capacity": 2500,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "ent-main",
+      "code": "ENT-01",
+      "shortCode": "ENT",
+      "name": "Main Entrance & Portico",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "Front Facade",
+      "indoor": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 4.8
+      },
+      "entry": {
+        "x": 0,
+        "y": 0,
+        "z": 6.2
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "front entrance",
+        "portico",
+        "entrance",
+        "steps",
+        "gate"
+      ],
+      "keywords": [
+        "entrance",
+        "door",
+        "steps",
+        "welcome",
+        "banner",
+        "front"
+      ],
+      "description": "Primary pedestrian arrival portico and ceremonial steps leading directly into the Ground Floor Main Lobby.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "ramp-west",
+      "code": "RAMP-W",
+      "shortCode": "RAMP-W",
+      "name": "PWD Access Ramp (West)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "Front West",
+      "indoor": false,
+      "position": {
+        "x": -18.8,
+        "y": 0,
+        "z": 4.5
+      },
+      "entry": {
+        "x": -19.2,
+        "y": 0,
+        "z": 6.4
+      },
+      "lookYaw": -0.4,
+      "aliases": [
+        "west ramp",
+        "pwd ramp west",
+        "wheelchair ramp west"
+      ],
+      "keywords": [
+        "accessible",
+        "accessibility",
+        "pwd",
+        "wheelchair",
+        "ramp",
+        "west"
+      ],
+      "description": "Wheelchair-accessible concrete slope with handrails providing step-free access to the Ground Floor portico.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "ramp-east",
+      "code": "RAMP-E",
+      "shortCode": "RAMP-E",
+      "name": "PWD Access Ramp (East)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "Front East",
+      "indoor": false,
+      "position": {
+        "x": 18.8,
+        "y": 0,
+        "z": 4.5
+      },
+      "entry": {
+        "x": 19.2,
+        "y": 0,
+        "z": 6.4
+      },
+      "lookYaw": 0.4,
+      "aliases": [
+        "east ramp",
+        "pwd ramp east",
+        "wheelchair ramp east"
+      ],
+      "keywords": [
+        "accessible",
+        "accessibility",
+        "pwd",
+        "wheelchair",
+        "ramp",
+        "east"
+      ],
+      "description": "Wheelchair-accessible concrete slope with handrails providing step-free access to the Ground Floor portico.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "court-bdm",
+      "code": "COURT-BDM",
+      "shortCode": "BDM",
+      "name": "Badminton Court",
+      "category": "facility",
+      "building": "Campus Sports Grounds",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "South Sports Area",
+      "indoor": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 40.5
+      },
+      "entry": {
+        "x": -4.5,
+        "y": 0,
+        "z": 34.4
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "badminton",
+        "bdm court"
+      ],
+      "keywords": [
+        "sports",
+        "court",
+        "badminton",
+        "gym",
+        "recreation",
+        "outdoor"
+      ],
+      "description": "Outdoor recreational and physical education badminton court located in the South Sports Area.",
+      "capacity": 60,
+      "hours": "Mon–Sat, 06:30 AM – 07:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "court-vbl",
+      "code": "COURT-VBL",
+      "shortCode": "VBL",
+      "name": "Volleyball Court",
+      "category": "facility",
+      "building": "Campus Sports Grounds",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "South Sports Area",
+      "indoor": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 54
+      },
+      "entry": {
+        "x": -4.5,
+        "y": 0,
+        "z": 47.4
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "volleyball",
+        "vbl court"
+      ],
+      "keywords": [
+        "sports",
+        "court",
+        "volleyball",
+        "gym",
+        "recreation",
+        "outdoor"
+      ],
+      "description": "Outdoor recreational and physical education volleyball court located in the South Sports Area.",
+      "capacity": 60,
+      "hours": "Mon–Sat, 06:30 AM – 07:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "court-bkb",
+      "code": "COURT-BKB",
+      "shortCode": "BKB",
+      "name": "Basketball Court",
+      "category": "facility",
+      "building": "Campus Sports Grounds",
+      "floor": 0,
+      "floorLabel": "Outdoor Grounds",
+      "floorShort": "Grounds",
+      "wing": "South Sports Area",
+      "indoor": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 68.5
+      },
+      "entry": {
+        "x": -4.5,
+        "y": 0,
+        "z": 61.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "basketball",
+        "bkb court",
+        "hoops"
+      ],
+      "keywords": [
+        "sports",
+        "court",
+        "basketball",
+        "gym",
+        "recreation",
+        "outdoor"
+      ],
+      "description": "Outdoor recreational and physical education basketball court located in the South Sports Area.",
+      "capacity": 60,
+      "hours": "Mon–Sat, 06:30 AM – 07:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lob-1f",
+      "code": "LOB-1F",
+      "shortCode": "LOBBY",
+      "name": "Main Lobby",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central Core",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -5.5
+      },
+      "entry": {
+        "x": 0,
+        "y": 0,
+        "z": -4.2
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "lobby",
+        "1f lobby",
+        "ground lobby",
+        "main hall"
+      ],
+      "keywords": [
+        "lobby",
+        "entrance",
+        "hall",
+        "central",
+        "ground"
+      ],
+      "description": "Central gathering and circulation hall on the Ground Floor (1F) with seating and corridor access.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "info-1f",
+      "code": "INFO-1F",
+      "shortCode": "INFO",
+      "name": "Information Desk",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Main Lobby",
+      "indoor": true,
+      "position": {
+        "x": -0.98,
+        "y": 0,
+        "z": -8.6
+      },
+      "entry": {
+        "x": -0.98,
+        "y": 0,
+        "z": -7.8
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "info desk",
+        "help desk",
+        "front desk",
+        "reception"
+      ],
+      "keywords": [
+        "information",
+        "desk",
+        "help",
+        "inquiry",
+        "lobby",
+        "office"
+      ],
+      "description": "Front-line campus reception and visitor assistance counter in the Main Lobby for inquiries, directions, and student guidance.",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "ksk-1f",
+      "code": "KSK-1F",
+      "shortCode": "KIOSK",
+      "name": "Self-Service Kiosk",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Main Lobby",
+      "indoor": true,
+      "position": {
+        "x": -2.65,
+        "y": 0,
+        "z": -8.4
+      },
+      "entry": {
+        "x": -2.65,
+        "y": 0,
+        "z": -7.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "kiosk",
+        "portal kiosk",
+        "campus kiosk"
+      ],
+      "keywords": [
+        "kiosk",
+        "self-service",
+        "touchscreen",
+        "portal",
+        "lobby"
+      ],
+      "description": "Interactive self-service portal kiosk inside the Main Lobby for quick student inquiries and campus navigation.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "ssc-455",
+      "code": "SSC-455",
+      "shortCode": "SSC",
+      "name": "SSC Suggestion Box (Code 455)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Main Lobby",
+      "indoor": true,
+      "position": {
+        "x": 2.18,
+        "y": 0,
+        "z": -8
+      },
+      "entry": {
+        "x": 2.18,
+        "y": 0,
+        "z": -7.2
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "code 455",
+        "robot",
+        "suggestion box",
+        "ssc"
+      ],
+      "keywords": [
+        "ssc",
+        "student council",
+        "suggestion",
+        "robot",
+        "code 455",
+        "lobby"
+      ],
+      "description": "Supreme Student Council feedback and suggestion station (Code 455) located in the Main Lobby.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lng-1w",
+      "code": "LNG-1W",
+      "shortCode": "LNG-W",
+      "name": "West Lounge Area",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central West",
+      "indoor": true,
+      "position": {
+        "x": -2.3,
+        "y": 0,
+        "z": -6.2
+      },
+      "entry": {
+        "x": -2,
+        "y": 0,
+        "z": -6.2
+      },
+      "lookYaw": 1.5707963267948966,
+      "aliases": [
+        "west lounge",
+        "lounge"
+      ],
+      "keywords": [
+        "lounge",
+        "sofa",
+        "seating",
+        "waiting",
+        "west",
+        "lobby"
+      ],
+      "description": "Student and visitor waiting lounge with seating inside the Ground Floor lobby.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lng-1e",
+      "code": "LNG-1E",
+      "shortCode": "LNG-E",
+      "name": "East Lounge Area",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central East",
+      "indoor": true,
+      "position": {
+        "x": 2.3,
+        "y": 0,
+        "z": -6.2
+      },
+      "entry": {
+        "x": 2,
+        "y": 0,
+        "z": -6.2
+      },
+      "lookYaw": -1.5707963267948966,
+      "aliases": [
+        "east lounge",
+        "lounge"
+      ],
+      "keywords": [
+        "lounge",
+        "sofa",
+        "seating",
+        "waiting",
+        "east",
+        "lobby"
+      ],
+      "description": "Student and visitor waiting lounge with seating inside the Ground Floor lobby.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "grd-1w",
+      "code": "GRD-1W",
+      "shortCode": "GRD-W",
+      "name": "Guard Area (West)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Front Lobby West",
+      "indoor": true,
+      "position": {
+        "x": -1.65,
+        "y": 0,
+        "z": -1.65
+      },
+      "entry": {
+        "x": -1.4,
+        "y": 0,
+        "z": -1.65
+      },
+      "lookYaw": 1.5707963267948966,
+      "aliases": [
+        "guard",
+        "security",
+        "west guard"
+      ],
+      "keywords": [
+        "guard",
+        "security",
+        "desk",
+        "entrance",
+        "west"
+      ],
+      "description": "Campus security checkpoint stationed beside the front lobby entrance for visitor log-in and campus safety.",
+      "capacity": 12,
+      "hours": "24/7 Security Post",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "grd-1e",
+      "code": "GRD-1E",
+      "shortCode": "GRD-E",
+      "name": "Guard Area (East)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Front Lobby East",
+      "indoor": true,
+      "position": {
+        "x": 1.65,
+        "y": 0,
+        "z": -1.65
+      },
+      "entry": {
+        "x": 1.4,
+        "y": 0,
+        "z": -1.65
+      },
+      "lookYaw": -1.5707963267948966,
+      "aliases": [
+        "guard",
+        "security",
+        "east guard"
+      ],
+      "keywords": [
+        "guard",
+        "security",
+        "desk",
+        "entrance",
+        "east"
+      ],
+      "description": "Campus security checkpoint stationed beside the front lobby entrance for visitor log-in and campus safety.",
+      "capacity": 12,
+      "hours": "24/7 Security Post",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-1f-emp",
+      "code": "OFF-1EMP",
+      "shortCode": "1F-EMP",
+      "name": "Employee's Area (1F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central North",
+      "indoor": true,
+      "position": {
+        "x": -3.75,
+        "y": 0,
+        "z": -15
+      },
+      "entry": {
+        "x": -3.75,
+        "y": 0,
+        "z": -14.7
+      },
+      "door": {
+        "x": -3.75,
+        "z": -13.6
+      },
+      "lookYaw": -0.7853981633974483,
+      "aliases": [
+        "1f employee area",
+        "staff room",
+        "faculty",
+        "employees area"
+      ],
+      "keywords": [
+        "office",
+        "employee",
+        "staff",
+        "admin",
+        "faculty",
+        "1f"
+      ],
+      "description": "Faculty and staff workspace on the Ground Floor (1F) (Central North).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-101",
+      "code": "OFF-101",
+      "shortCode": "OFF-1",
+      "name": "Office Room 1",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central North-West",
+      "indoor": true,
+      "position": {
+        "x": -3.55,
+        "y": 0,
+        "z": -18.8
+      },
+      "entry": {
+        "x": -3.65,
+        "y": 0,
+        "z": -18.2
+      },
+      "door": {
+        "x": -3.75,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "office 1",
+        "office room 1"
+      ],
+      "keywords": [
+        "office",
+        "admin",
+        "room 1",
+        "1f",
+        "west"
+      ],
+      "description": "Campus office located at Main Academic Building, Ground Floor (1F) (Central North-West).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-102",
+      "code": "OFF-102",
+      "shortCode": "OFF-2",
+      "name": "Office Room 2",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central North-East",
+      "indoor": true,
+      "position": {
+        "x": 3.55,
+        "y": 0,
+        "z": -18.8
+      },
+      "entry": {
+        "x": 3.65,
+        "y": 0,
+        "z": -18.2
+      },
+      "door": {
+        "x": 3.75,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "office 2",
+        "office room 2"
+      ],
+      "keywords": [
+        "office",
+        "admin",
+        "room 2",
+        "1f",
+        "east"
+      ],
+      "description": "Campus office located at Main Academic Building, Ground Floor (1F) (Central North-East).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-1w",
+      "code": "CR-1W",
+      "shortCode": "CR-1W",
+      "name": "West Restrooms (1F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -34.5,
+        "y": 0,
+        "z": -7.6
+      },
+      "entry": {
+        "x": -34.5,
+        "y": 0,
+        "z": -8.6
+      },
+      "door": {
+        "x": -34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "1f west cr",
+        "west restroom",
+        "comfort room",
+        "toilet",
+        "bathroom"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "washroom",
+        "west",
+        "1f"
+      ],
+      "description": "Restroom and utility facilities serving the West Wing · South on the Ground Floor (1F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-1e",
+      "code": "CR-1E",
+      "shortCode": "CR-1E",
+      "name": "East Restrooms & Electrical Room (1F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 34.5,
+        "y": 0,
+        "z": -7.6
+      },
+      "entry": {
+        "x": 34.5,
+        "y": 0,
+        "z": -8.6
+      },
+      "door": {
+        "x": 34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "1f east cr",
+        "east restroom",
+        "electrical room",
+        "comfort room"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "east",
+        "1f"
+      ],
+      "description": "Restroom and utility facilities serving the East Wing · South on the Ground Floor (1F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "str-c",
+      "code": "STR-C",
+      "shortCode": "STAIRS-C",
+      "name": "Main Central Staircase",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "Central Core",
+      "indoor": true,
+      "position": {
+        "x": 0.85,
+        "y": 0,
+        "z": -9.3
+      },
+      "entry": {
+        "x": 0.85,
+        "y": 0,
+        "z": -8.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "central stairs",
+        "main stairs",
+        "staircase"
+      ],
+      "keywords": [
+        "stairs",
+        "stairwell",
+        "staircase",
+        "central",
+        "upstairs"
+      ],
+      "description": "Multi-floor staircase connecting all four levels of the Main Academic Building (Central Core).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "str-w",
+      "code": "STR-W",
+      "shortCode": "STAIRS-W",
+      "name": "West Stairwell",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing",
+      "indoor": true,
+      "position": {
+        "x": -38.8,
+        "y": 0,
+        "z": -10.5
+      },
+      "entry": {
+        "x": -38.8,
+        "y": 0,
+        "z": -11.2
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "west stairs",
+        "west stairwell"
+      ],
+      "keywords": [
+        "stairs",
+        "stairwell",
+        "staircase",
+        "west"
+      ],
+      "description": "Multi-floor staircase connecting all four levels of the Main Academic Building (West Wing).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "str-e",
+      "code": "STR-E",
+      "shortCode": "STAIRS-E",
+      "name": "East Stairwell",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing",
+      "indoor": true,
+      "position": {
+        "x": 38.8,
+        "y": 0,
+        "z": -10.5
+      },
+      "entry": {
+        "x": 38.8,
+        "y": 0,
+        "z": -11.2
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "east stairs",
+        "east stairwell"
+      ],
+      "keywords": [
+        "stairs",
+        "stairwell",
+        "staircase",
+        "east"
+      ],
+      "description": "Multi-floor staircase connecting all four levels of the Main Academic Building (East Wing).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "rm-101",
+      "code": "RM-101",
+      "shortCode": "101",
+      "name": "OFFICE",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -36.535,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -33.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": -33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "101",
+        "room 101",
+        "cr 101",
+        "DEMO-101"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-09T12:55:25.385Z",
+      "roomLayout": "library"
+    },
+    {
+      "id": "rm-102",
+      "code": "RM-102",
+      "shortCode": "102",
+      "name": "Classroom 102",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": -24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "102",
+        "room 102",
+        "cr 102",
+        "DEMO-102"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-103",
+      "code": "RM-103",
+      "shortCode": "103",
+      "name": "Classroom 103",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": -15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "103",
+        "room 103",
+        "cr 103",
+        "DEMO-103"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-104",
+      "code": "RM-104",
+      "shortCode": "104",
+      "name": "Classroom 104",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": -6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "104",
+        "room 104",
+        "cr 104"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-105",
+      "code": "RM-105",
+      "shortCode": "105",
+      "name": "Classroom 105",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": 6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "105",
+        "room 105",
+        "cr 105"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-106",
+      "code": "RM-106",
+      "shortCode": "106",
+      "name": "Classroom 106",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": 15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "106",
+        "room 106",
+        "cr 106"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-107",
+      "code": "RM-107",
+      "shortCode": "107",
+      "name": "Classroom 107",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": 24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "107",
+        "room 107",
+        "cr 107"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-108",
+      "code": "RM-108",
+      "shortCode": "108",
+      "name": "Classroom 108",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 36.535,
+        "y": 0,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 33.6,
+        "y": 0,
+        "z": -14.75
+      },
+      "door": {
+        "x": 33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "108",
+        "room 108",
+        "cr 108"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-109",
+      "code": "RM-109",
+      "shortCode": "109",
+      "name": "Classroom 109",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 0,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 0,
+        "z": -8.65
+      },
+      "door": {
+        "x": -24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "109",
+        "room 109",
+        "cr 109"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-110",
+      "code": "RM-110",
+      "shortCode": "110",
+      "name": "Classroom 110",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 0,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 0,
+        "z": -8.65
+      },
+      "door": {
+        "x": -15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "110",
+        "room 110",
+        "cr 110"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-111",
+      "code": "RM-111",
+      "shortCode": "111",
+      "name": "OFFICE",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 0,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 0,
+        "z": -8.65
+      },
+      "door": {
+        "x": -6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "111",
+        "room 111",
+        "cr 111"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-09T12:52:39.698Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-112",
+      "code": "RM-112",
+      "shortCode": "112",
+      "name": "Classroom 112",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 0,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 0,
+        "z": -8.65
+      },
+      "door": {
+        "x": 6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "112",
+        "room 112",
+        "cr 112"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-113",
+      "code": "RM-113",
+      "shortCode": "113",
+      "name": "Classroom 113",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 0,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 0,
+        "z": -8.65
+      },
+      "door": {
+        "x": 15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "113",
+        "room 113",
+        "cr 113"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-114",
+      "code": "RM-114",
+      "shortCode": "114",
+      "name": "Classroom 114",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 0,
+      "floorLabel": "Ground Floor (1F)",
+      "floorShort": "1F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 0,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 0,
+        "z": -8.65
+      },
+      "door": {
+        "x": 24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "114",
+        "room 114",
+        "cr 114"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "1f"
+      ],
+      "description": "Standard lecture classroom on the Ground Floor (1F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-201",
+      "code": "RM-201",
+      "shortCode": "201",
+      "name": "Classroom 201",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -36.535,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -33.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": -33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "201",
+        "room 201",
+        "cr 201"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-202",
+      "code": "RM-202",
+      "shortCode": "202",
+      "name": "Classroom 202",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": -24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "202",
+        "room 202",
+        "cr 202"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-203",
+      "code": "RM-203",
+      "shortCode": "203",
+      "name": "Classroom 203",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": -15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "203",
+        "room 203",
+        "cr 203"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-204",
+      "code": "RM-204",
+      "shortCode": "204",
+      "name": "Classroom 204",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": -6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "204",
+        "room 204",
+        "cr 204"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-205",
+      "code": "RM-205",
+      "shortCode": "205",
+      "name": "Classroom 205",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": 6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "205",
+        "room 205",
+        "cr 205"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-206",
+      "code": "RM-206",
+      "shortCode": "206",
+      "name": "Classroom 206",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": 15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "206",
+        "room 206",
+        "cr 206"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-207",
+      "code": "RM-207",
+      "shortCode": "207",
+      "name": "Classroom 207",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": 24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "207",
+        "room 207",
+        "cr 207"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-208",
+      "code": "RM-208",
+      "shortCode": "208",
+      "name": "Classroom 208",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 36.535,
+        "y": 3.625,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 33.6,
+        "y": 3.625,
+        "z": -14.75
+      },
+      "door": {
+        "x": 33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "208",
+        "room 208",
+        "cr 208"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-209",
+      "code": "RM-209",
+      "shortCode": "209",
+      "name": "Classroom 209",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 3.625,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 3.625,
+        "z": -8.65
+      },
+      "door": {
+        "x": -24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "209",
+        "room 209",
+        "cr 209"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-210",
+      "code": "RM-210",
+      "shortCode": "210",
+      "name": "Classroom 210",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 3.625,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 3.625,
+        "z": -8.65
+      },
+      "door": {
+        "x": -15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "210",
+        "room 210",
+        "cr 210"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-211",
+      "code": "RM-211",
+      "shortCode": "211",
+      "name": "Classroom 211",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 3.625,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 3.625,
+        "z": -8.65
+      },
+      "door": {
+        "x": -6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "211",
+        "room 211",
+        "cr 211"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-212",
+      "code": "RM-212",
+      "shortCode": "212",
+      "name": "Classroom 212",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 3.625,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 3.625,
+        "z": -8.65
+      },
+      "door": {
+        "x": 6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "212",
+        "room 212",
+        "cr 212"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-213",
+      "code": "RM-213",
+      "shortCode": "213",
+      "name": "Classroom 213",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 3.625,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 3.625,
+        "z": -8.65
+      },
+      "door": {
+        "x": 15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "213",
+        "room 213",
+        "cr 213"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-214",
+      "code": "RM-214",
+      "shortCode": "214",
+      "name": "Classroom 214",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 3.625,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 3.625,
+        "z": -8.65
+      },
+      "door": {
+        "x": 24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "214",
+        "room 214",
+        "cr 214"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "2f"
+      ],
+      "description": "Standard lecture classroom on the 2nd Floor (2F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-301",
+      "code": "RM-301",
+      "shortCode": "301",
+      "name": "Classroom 301",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -36.535,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -33.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": -33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "301",
+        "room 301",
+        "cr 301"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-302",
+      "code": "RM-302",
+      "shortCode": "302",
+      "name": "Classroom 302",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": -24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "302",
+        "room 302",
+        "cr 302"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-303",
+      "code": "RM-303",
+      "shortCode": "303",
+      "name": "Classroom 303",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": -15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "303",
+        "room 303",
+        "cr 303"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-304",
+      "code": "RM-304",
+      "shortCode": "304",
+      "name": "Classroom 304",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": -6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "304",
+        "room 304",
+        "cr 304"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-305",
+      "code": "RM-305",
+      "shortCode": "305",
+      "name": "Classroom 305",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": 6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "305",
+        "room 305",
+        "cr 305"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-306",
+      "code": "RM-306",
+      "shortCode": "306",
+      "name": "Classroom 306",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": 15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "306",
+        "room 306",
+        "cr 306"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-307",
+      "code": "RM-307",
+      "shortCode": "307",
+      "name": "Classroom 307",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": 24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "307",
+        "room 307",
+        "cr 307"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-308",
+      "code": "RM-308",
+      "shortCode": "308",
+      "name": "Classroom 308",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 36.535,
+        "y": 7.25,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 33.6,
+        "y": 7.25,
+        "z": -14.75
+      },
+      "door": {
+        "x": 33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "308",
+        "room 308",
+        "cr 308"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-309",
+      "code": "RM-309",
+      "shortCode": "309",
+      "name": "Classroom 309",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 7.25,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 7.25,
+        "z": -8.65
+      },
+      "door": {
+        "x": -24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "309",
+        "room 309",
+        "cr 309"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-310",
+      "code": "RM-310",
+      "shortCode": "310",
+      "name": "Classroom 310",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 7.25,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 7.25,
+        "z": -8.65
+      },
+      "door": {
+        "x": -15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "310",
+        "room 310",
+        "cr 310"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-311",
+      "code": "RM-311",
+      "shortCode": "311",
+      "name": "Classroom 311",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 7.25,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 7.25,
+        "z": -8.65
+      },
+      "door": {
+        "x": -6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "311",
+        "room 311",
+        "cr 311"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-312",
+      "code": "RM-312",
+      "shortCode": "312",
+      "name": "Classroom 312",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 7.25,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 7.25,
+        "z": -8.65
+      },
+      "door": {
+        "x": 6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "312",
+        "room 312",
+        "cr 312"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-313",
+      "code": "RM-313",
+      "shortCode": "313",
+      "name": "Classroom 313",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 7.25,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 7.25,
+        "z": -8.65
+      },
+      "door": {
+        "x": 15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "313",
+        "room 313",
+        "cr 313"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-314",
+      "code": "RM-314",
+      "shortCode": "314",
+      "name": "Classroom 314",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 7.25,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 7.25,
+        "z": -8.65
+      },
+      "door": {
+        "x": 24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "314",
+        "room 314",
+        "cr 314"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "3f"
+      ],
+      "description": "Standard lecture classroom on the 3rd Floor (3F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-401",
+      "code": "RM-401",
+      "shortCode": "401",
+      "name": "Classroom 401",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -36.535,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -33.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": -33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "401",
+        "room 401",
+        "cr 401"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-402",
+      "code": "RM-402",
+      "shortCode": "402",
+      "name": "Classroom 402",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": -24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "402",
+        "room 402",
+        "cr 402"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-403",
+      "code": "RM-403",
+      "shortCode": "403",
+      "name": "Classroom 403",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": -15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "403",
+        "room 403",
+        "cr 403"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-404",
+      "code": "RM-404",
+      "shortCode": "404",
+      "name": "Classroom 404",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · North",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": -6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "404",
+        "room 404",
+        "cr 404"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-405",
+      "code": "RM-405",
+      "shortCode": "405",
+      "name": "Classroom 405",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": 6.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "405",
+        "room 405",
+        "cr 405"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-406",
+      "code": "RM-406",
+      "shortCode": "406",
+      "name": "Classroom 406",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": 15.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "406",
+        "room 406",
+        "cr 406"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-407",
+      "code": "RM-407",
+      "shortCode": "407",
+      "name": "Classroom 407",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": 24.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "407",
+        "room 407",
+        "cr 407"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-408",
+      "code": "RM-408",
+      "shortCode": "408",
+      "name": "Classroom 408",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · North",
+      "indoor": true,
+      "position": {
+        "x": 36.535,
+        "y": 10.875,
+        "z": -18.475
+      },
+      "entry": {
+        "x": 33.6,
+        "y": 10.875,
+        "z": -14.75
+      },
+      "door": {
+        "x": 33.6,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "408",
+        "room 408",
+        "cr 408"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "north",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · North) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-409",
+      "code": "RM-409",
+      "shortCode": "409",
+      "name": "Classroom 409",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -27.75,
+        "y": 10.875,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -24.6,
+        "y": 10.875,
+        "z": -8.65
+      },
+      "door": {
+        "x": -24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "409",
+        "room 409",
+        "cr 409"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-410",
+      "code": "RM-410",
+      "shortCode": "410",
+      "name": "Classroom 410",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -18.75,
+        "y": 10.875,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -15.6,
+        "y": 10.875,
+        "z": -8.65
+      },
+      "door": {
+        "x": -15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "410",
+        "room 410",
+        "cr 410"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-411",
+      "code": "RM-411",
+      "shortCode": "411",
+      "name": "Classroom 411",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -9.75,
+        "y": 10.875,
+        "z": -5.125
+      },
+      "entry": {
+        "x": -6.6,
+        "y": 10.875,
+        "z": -8.65
+      },
+      "door": {
+        "x": -6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "411",
+        "room 411",
+        "cr 411"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "west wing",
+        "south",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (West Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-412",
+      "code": "RM-412",
+      "shortCode": "412",
+      "name": "Classroom 412",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 9.75,
+        "y": 10.875,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 6.6,
+        "y": 10.875,
+        "z": -8.65
+      },
+      "door": {
+        "x": 6.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "412",
+        "room 412",
+        "cr 412"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-413",
+      "code": "RM-413",
+      "shortCode": "413",
+      "name": "Classroom 413",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 18.75,
+        "y": 10.875,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 15.6,
+        "y": 10.875,
+        "z": -8.65
+      },
+      "door": {
+        "x": 15.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "413",
+        "room 413",
+        "cr 413"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "rm-414",
+      "code": "RM-414",
+      "shortCode": "414",
+      "name": "Classroom 414",
+      "category": "classroom",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 27.75,
+        "y": 10.875,
+        "z": -5.125
+      },
+      "entry": {
+        "x": 24.6,
+        "y": 10.875,
+        "z": -8.65
+      },
+      "door": {
+        "x": 24.6,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "414",
+        "room 414",
+        "cr 414"
+      ],
+      "keywords": [
+        "classroom",
+        "room",
+        "lecture",
+        "east wing",
+        "south",
+        "4f"
+      ],
+      "description": "Standard lecture classroom on the 4th Floor (4F) (East Wing · South) of the Main Academic Building, equipped with student seating, whiteboard, and natural corridor ventilation.",
+      "capacity": 45,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "roomLayout": "classroom"
+    },
+    {
+      "id": "lab-2f",
+      "code": "LAB-2F",
+      "shortCode": "LAB-2",
+      "name": "2F Computer Room",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "Central North",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 3.625,
+        "z": -17
+      },
+      "entry": {
+        "x": 0,
+        "y": 3.625,
+        "z": -14.8
+      },
+      "door": {
+        "x": -3.75,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "computer room 2",
+        "2F computer lab",
+        "comp lab 2",
+        "DEMO-LAB",
+        "computer lab"
+      ],
+      "keywords": [
+        "computer",
+        "lab",
+        "laboratory",
+        "pc",
+        "it",
+        "programming",
+        "2f"
+      ],
+      "description": "Dedicated IT and programming computer laboratory on the 2nd Floor (2F), used for hands-on computing coursework and practical exams.",
+      "capacity": 40,
+      "hours": "Mon–Sat, 07:30 AM – 06:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-2vp",
+      "code": "OFF-2VP",
+      "shortCode": "2F-VP",
+      "name": "Vice President's Office (2F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "Central South-West",
+      "indoor": true,
+      "position": {
+        "x": -3.55,
+        "y": 3.625,
+        "z": -3.4
+      },
+      "entry": {
+        "x": -3.55,
+        "y": 3.625,
+        "z": -3.8
+      },
+      "door": {
+        "x": -3.55,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "vp office 2F",
+        "vice pres office 2F",
+        "vp office"
+      ],
+      "keywords": [
+        "office",
+        "vice president",
+        "vp",
+        "admin",
+        "executive",
+        "2f"
+      ],
+      "description": "Executive administrative office of the Vice President on the 2nd Floor (2F) (Central South-West).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-2pr",
+      "code": "OFF-2PR",
+      "shortCode": "2F-PR",
+      "name": "President's Office (2F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "Central South-East",
+      "indoor": true,
+      "position": {
+        "x": 3.55,
+        "y": 3.625,
+        "z": -3.4
+      },
+      "entry": {
+        "x": 3.55,
+        "y": 3.625,
+        "z": -3.8
+      },
+      "door": {
+        "x": 3.55,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "pres office 2F",
+        "president office 2F",
+        "president office"
+      ],
+      "keywords": [
+        "office",
+        "president",
+        "admin",
+        "executive",
+        "2f"
+      ],
+      "description": "Executive administrative office of the College President on the 2nd Floor (2F) (Central South-East).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-2emp",
+      "code": "OFF-2EMP",
+      "shortCode": "2F-EMP",
+      "name": "Employee's Area (2F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "Central South",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 3.625,
+        "z": -3.4
+      },
+      "entry": {
+        "x": 0,
+        "y": 3.625,
+        "z": -3.8
+      },
+      "door": {
+        "x": 0,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "2F employee area",
+        "2F staff room"
+      ],
+      "keywords": [
+        "office",
+        "employee",
+        "staff",
+        "faculty",
+        "2f"
+      ],
+      "description": "Faculty and staff workspace on the 2nd Floor (2F) (Central South).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lob-2f",
+      "code": "LOB-2F",
+      "shortCode": "LOB-2",
+      "name": "2F Lobby",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "Central Core",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 3.625,
+        "z": -7.3
+      },
+      "entry": {
+        "x": 0,
+        "y": 3.625,
+        "z": -7.3
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "2F lobby",
+        "floor 2 lobby"
+      ],
+      "keywords": [
+        "lobby",
+        "seating",
+        "central",
+        "2f"
+      ],
+      "description": "Central gathering and circulation hall on the 2nd Floor (2F) with seating and corridor access.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-2w",
+      "code": "CR-2W",
+      "shortCode": "CR-2W",
+      "name": "West Restrooms & Utility (2F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -34.5,
+        "y": 3.625,
+        "z": -7.6
+      },
+      "entry": {
+        "x": -34.5,
+        "y": 3.625,
+        "z": -8.6
+      },
+      "door": {
+        "x": -34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "2F west cr",
+        "2F west restroom",
+        "2F storage"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "storage",
+        "west",
+        "2f"
+      ],
+      "description": "Restroom and utility facilities serving the West Wing · South on the 2nd Floor (2F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-2e",
+      "code": "CR-2E",
+      "shortCode": "CR-2E",
+      "name": "East Restrooms & Utility (2F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 1,
+      "floorLabel": "2nd Floor (2F)",
+      "floorShort": "2F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 34.5,
+        "y": 3.625,
+        "z": -7.6
+      },
+      "entry": {
+        "x": 34.5,
+        "y": 3.625,
+        "z": -8.6
+      },
+      "door": {
+        "x": 34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "2F east cr",
+        "2F east restroom",
+        "2F storage"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "storage",
+        "east",
+        "2f"
+      ],
+      "description": "Restroom and utility facilities serving the East Wing · South on the 2nd Floor (2F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lab-3f",
+      "code": "LAB-3F",
+      "shortCode": "LAB-3",
+      "name": "3F Computer Room",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "Central North",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 7.25,
+        "z": -17
+      },
+      "entry": {
+        "x": 0,
+        "y": 7.25,
+        "z": -14.8
+      },
+      "door": {
+        "x": -3.75,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "computer room 3",
+        "3F computer lab",
+        "comp lab 3"
+      ],
+      "keywords": [
+        "computer",
+        "lab",
+        "laboratory",
+        "pc",
+        "it",
+        "programming",
+        "3f"
+      ],
+      "description": "Dedicated IT and programming computer laboratory on the 3rd Floor (3F), used for hands-on computing coursework and practical exams.",
+      "capacity": 40,
+      "hours": "Mon–Sat, 07:30 AM – 06:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-3vp",
+      "code": "OFF-3VP",
+      "shortCode": "3F-VP",
+      "name": "Vice President's Office (3F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "Central South-West",
+      "indoor": true,
+      "position": {
+        "x": -3.55,
+        "y": 7.25,
+        "z": -3.4
+      },
+      "entry": {
+        "x": -3.55,
+        "y": 7.25,
+        "z": -3.8
+      },
+      "door": {
+        "x": -3.55,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "vp office 3F",
+        "vice pres office 3F",
+        "vp office"
+      ],
+      "keywords": [
+        "office",
+        "vice president",
+        "vp",
+        "admin",
+        "executive",
+        "3f"
+      ],
+      "description": "Executive administrative office of the Vice President on the 3rd Floor (3F) (Central South-West).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-3pr",
+      "code": "OFF-3PR",
+      "shortCode": "3F-PR",
+      "name": "President's Office (3F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "Central South-East",
+      "indoor": true,
+      "position": {
+        "x": 3.55,
+        "y": 7.25,
+        "z": -3.4
+      },
+      "entry": {
+        "x": 3.55,
+        "y": 7.25,
+        "z": -3.8
+      },
+      "door": {
+        "x": 3.55,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "pres office 3F",
+        "president office 3F",
+        "president office"
+      ],
+      "keywords": [
+        "office",
+        "president",
+        "admin",
+        "executive",
+        "3f"
+      ],
+      "description": "Executive administrative office of the College President on the 3rd Floor (3F) (Central South-East).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-3emp",
+      "code": "OFF-3EMP",
+      "shortCode": "3F-EMP",
+      "name": "Employee's Area (3F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "Central South",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 7.25,
+        "z": -3.4
+      },
+      "entry": {
+        "x": 0,
+        "y": 7.25,
+        "z": -3.8
+      },
+      "door": {
+        "x": 0,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "3F employee area",
+        "3F staff room"
+      ],
+      "keywords": [
+        "office",
+        "employee",
+        "staff",
+        "faculty",
+        "3f"
+      ],
+      "description": "Faculty and staff workspace on the 3rd Floor (3F) (Central South).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lob-3f",
+      "code": "LOB-3F",
+      "shortCode": "LOB-3",
+      "name": "3F Lobby",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "Central Core",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 7.25,
+        "z": -7.3
+      },
+      "entry": {
+        "x": 0,
+        "y": 7.25,
+        "z": -7.3
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "3F lobby",
+        "floor 3 lobby"
+      ],
+      "keywords": [
+        "lobby",
+        "seating",
+        "central",
+        "3f"
+      ],
+      "description": "Central gathering and circulation hall on the 3rd Floor (3F) with seating and corridor access.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-3w",
+      "code": "CR-3W",
+      "shortCode": "CR-3W",
+      "name": "West Restrooms & Utility (3F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -34.5,
+        "y": 7.25,
+        "z": -7.6
+      },
+      "entry": {
+        "x": -34.5,
+        "y": 7.25,
+        "z": -8.6
+      },
+      "door": {
+        "x": -34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "3F west cr",
+        "3F west restroom",
+        "3F storage"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "storage",
+        "west",
+        "3f"
+      ],
+      "description": "Restroom and utility facilities serving the West Wing · South on the 3rd Floor (3F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-3e",
+      "code": "CR-3E",
+      "shortCode": "CR-3E",
+      "name": "East Restrooms & Utility (3F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 2,
+      "floorLabel": "3rd Floor (3F)",
+      "floorShort": "3F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 34.5,
+        "y": 7.25,
+        "z": -7.6
+      },
+      "entry": {
+        "x": 34.5,
+        "y": 7.25,
+        "z": -8.6
+      },
+      "door": {
+        "x": 34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "3F east cr",
+        "3F east restroom",
+        "3F storage"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "storage",
+        "east",
+        "3f"
+      ],
+      "description": "Restroom and utility facilities serving the East Wing · South on the 3rd Floor (3F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lab-4f",
+      "code": "LAB-4F",
+      "shortCode": "LAB-4",
+      "name": "4F Computer Room",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "Central North",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 10.875,
+        "z": -17
+      },
+      "entry": {
+        "x": 0,
+        "y": 10.875,
+        "z": -14.8
+      },
+      "door": {
+        "x": -3.75,
+        "z": -13.6
+      },
+      "lookYaw": 0,
+      "aliases": [
+        "computer room 4",
+        "4F computer lab",
+        "comp lab 4"
+      ],
+      "keywords": [
+        "computer",
+        "lab",
+        "laboratory",
+        "pc",
+        "it",
+        "programming",
+        "4f"
+      ],
+      "description": "Dedicated IT and programming computer laboratory on the 4th Floor (4F), used for hands-on computing coursework and practical exams.",
+      "capacity": 40,
+      "hours": "Mon–Sat, 07:30 AM – 06:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-4vp",
+      "code": "OFF-4VP",
+      "shortCode": "4F-VP",
+      "name": "Vice President's Office (4F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "Central South-West",
+      "indoor": true,
+      "position": {
+        "x": -3.55,
+        "y": 10.875,
+        "z": -3.4
+      },
+      "entry": {
+        "x": -3.55,
+        "y": 10.875,
+        "z": -3.8
+      },
+      "door": {
+        "x": -3.55,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "vp office 4F",
+        "vice pres office 4F",
+        "vp office"
+      ],
+      "keywords": [
+        "office",
+        "vice president",
+        "vp",
+        "admin",
+        "executive",
+        "4f"
+      ],
+      "description": "Executive administrative office of the Vice President on the 4th Floor (4F) (Central South-West).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-4pr",
+      "code": "OFF-4PR",
+      "shortCode": "4F-PR",
+      "name": "President's Office (4F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "Central South-East",
+      "indoor": true,
+      "position": {
+        "x": 3.55,
+        "y": 10.875,
+        "z": -3.4
+      },
+      "entry": {
+        "x": 3.55,
+        "y": 10.875,
+        "z": -3.8
+      },
+      "door": {
+        "x": 3.55,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "pres office 4F",
+        "president office 4F",
+        "president office"
+      ],
+      "keywords": [
+        "office",
+        "president",
+        "admin",
+        "executive",
+        "4f"
+      ],
+      "description": "Executive administrative office of the College President on the 4th Floor (4F) (Central South-East).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "off-4emp",
+      "code": "OFF-4EMP",
+      "shortCode": "4F-EMP",
+      "name": "Employee's Area (4F)",
+      "category": "office",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "Central South",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 10.875,
+        "z": -3.4
+      },
+      "entry": {
+        "x": 0,
+        "y": 10.875,
+        "z": -3.8
+      },
+      "door": {
+        "x": 0,
+        "z": -4.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "4F employee area",
+        "4F staff room"
+      ],
+      "keywords": [
+        "office",
+        "employee",
+        "staff",
+        "faculty",
+        "4f"
+      ],
+      "description": "Faculty and staff workspace on the 4th Floor (4F) (Central South).",
+      "capacity": 12,
+      "hours": "Mon–Fri, 08:00 AM – 05:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "lob-4f",
+      "code": "LOB-4F",
+      "shortCode": "LOB-4",
+      "name": "4F Lobby",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "Central Core",
+      "indoor": true,
+      "position": {
+        "x": 0,
+        "y": 10.875,
+        "z": -7.3
+      },
+      "entry": {
+        "x": 0,
+        "y": 10.875,
+        "z": -7.3
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "4F lobby",
+        "floor 4 lobby"
+      ],
+      "keywords": [
+        "lobby",
+        "seating",
+        "central",
+        "4f"
+      ],
+      "description": "Central gathering and circulation hall on the 4th Floor (4F) with seating and corridor access.",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-4w",
+      "code": "CR-4W",
+      "shortCode": "CR-4W",
+      "name": "West Restrooms & Utility (4F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "West Wing · South",
+      "indoor": true,
+      "position": {
+        "x": -34.5,
+        "y": 10.875,
+        "z": -7.6
+      },
+      "entry": {
+        "x": -34.5,
+        "y": 10.875,
+        "z": -8.6
+      },
+      "door": {
+        "x": -34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "4F west cr",
+        "4F west restroom",
+        "4F storage"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "storage",
+        "west",
+        "4f"
+      ],
+      "description": "Restroom and utility facilities serving the West Wing · South on the 4th Floor (4F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    },
+    {
+      "id": "cr-4e",
+      "code": "CR-4E",
+      "shortCode": "CR-4E",
+      "name": "East Restrooms & Utility (4F)",
+      "category": "facility",
+      "building": "Main Academic Building",
+      "floor": 3,
+      "floorLabel": "4th Floor (4F)",
+      "floorShort": "4F",
+      "wing": "East Wing · South",
+      "indoor": true,
+      "position": {
+        "x": 34.5,
+        "y": 10.875,
+        "z": -7.6
+      },
+      "entry": {
+        "x": 34.5,
+        "y": 10.875,
+        "z": -8.6
+      },
+      "door": {
+        "x": 34.5,
+        "z": -9.8
+      },
+      "lookYaw": 3.141592653589793,
+      "aliases": [
+        "4F east cr",
+        "4F east restroom",
+        "4F storage"
+      ],
+      "keywords": [
+        "restroom",
+        "cr",
+        "toilet",
+        "bathroom",
+        "electrical",
+        "storage",
+        "east",
+        "4f"
+      ],
+      "description": "Restroom and utility facilities serving the East Wing · South on the 4th Floor (4F).",
+      "capacity": 25,
+      "hours": "Mon–Sat, 07:00 AM – 08:00 PM",
+      "status": "open",
+      "isDefault": true,
+      "updatedAt": "2026-12-08T11:12:56.057Z"
+    }
+  ],
+  "knowledgeBase": [
+    {
+      "id": "kb-campus-hours",
+      "title": "Campus & Administrative Office Hours",
+      "category": "Campus Facilities",
+      "audience": "All",
+      "status": "authorized",
+      "keywords": [
+        "hours",
+        "open",
+        "schedule",
+        "time",
+        "office hours",
+        "closing",
+        "opening"
+      ],
+      "content": "BCC Ano Campus grounds and academic classrooms are open Monday to Saturday from 7:00 AM to 8:00 PM. Administrative offices (Information Desk, Office Rooms 1 & 2, Employee Areas, and Executive Offices) operate Monday to Friday from 8:00 AM to 5:00 PM. Security Guard Posts at the front lobby are manned 24/7.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-floor-directory",
+      "title": "Main Academic Building Floor Guide (1F–4F)",
+      "category": "Wayfinding & Rooms",
+      "audience": "All",
+      "status": "authorized",
+      "keywords": [
+        "floors",
+        "building",
+        "layout",
+        "where",
+        "rooms",
+        "classrooms",
+        "map",
+        "stairs"
+      ],
+      "content": "The Main Academic Building has 4 floors with 14 classrooms per floor: Ground Floor (1F) has Rooms 101–114, Main Lobby, Information Desk, Self-Service Kiosk, SSC Suggestion Box (Code 455), Guard Areas, and Office Rooms 1 & 2. Floors 2F, 3F, and 4F each feature Rooms 201–214, 301–314, and 401–414 respectively, plus a Central North Computer Room (LAB-2F, LAB-3F, LAB-4F), Executive Offices, and West/East Restrooms. Access upper floors via the Main Central Staircase, West Stairwell, or East Stairwell.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-computer-labs",
+      "title": "Computer Laboratories & IT Rooms",
+      "category": "Campus Facilities",
+      "audience": "Students",
+      "status": "authorized",
+      "keywords": [
+        "computer",
+        "lab",
+        "laboratory",
+        "programming",
+        "pc",
+        "it",
+        "demo-lab"
+      ],
+      "content": "Computer Rooms are located in the Central North section of the 2nd Floor (LAB-2F), 3rd Floor (LAB-3F), and 4th Floor (LAB-4F) of the Main Academic Building. They are open Monday to Saturday, 7:30 AM – 6:00 PM for scheduled IT and Computer Programming classes. Please observe lab guidelines: no food or drinks inside, and log out of workstations after use.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-accessibility",
+      "title": "PWD Accessibility & Step-Free Entrances",
+      "category": "Policies & Guidelines",
+      "audience": "All",
+      "status": "authorized",
+      "keywords": [
+        "pwd",
+        "wheelchair",
+        "ramp",
+        "accessible",
+        "accessibility",
+        "entrance"
+      ],
+      "content": "Step-free access into the Main Academic Building is available via two PWD Access Ramps located along the front facade: West PWD Ramp (RAMP-W) and East PWD Ramp (RAMP-E). Students or visitors needing ground-floor assistance can coordinate directly with the Information Desk (INFO-1F) or Guard Areas inside the Main Lobby.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-student-services",
+      "title": "Student Services, Inquiries & SSC Code 455",
+      "category": "Student Services",
+      "audience": "Students",
+      "status": "authorized",
+      "keywords": [
+        "inquiry",
+        "help",
+        "info desk",
+        "kiosk",
+        "ssc",
+        "suggestion",
+        "code 455",
+        "student council"
+      ],
+      "content": "For general inquiries, room directions, and campus assistance, visit the Information Desk (INFO-1F) or use the Self-Service Kiosk (KSK-1F) in the Ground Floor Main Lobby. Student feedback and suggestions can be submitted at the Supreme Student Council Suggestion Box (SSC-455) right beside the lobby counter.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-sports-courts",
+      "title": "Outdoor Sports Courts & Recreation Guidelines",
+      "category": "Campus Facilities",
+      "audience": "Students",
+      "status": "authorized",
+      "keywords": [
+        "sports",
+        "basketball",
+        "volleyball",
+        "badminton",
+        "court",
+        "pe",
+        "recreation"
+      ],
+      "content": "BCC Ano Campus features three outdoor sports courts in the South Sports Area: the Badminton Court (COURT-BDM), Volleyball Court (COURT-VBL), and Basketball Court (COURT-BKB). Courts are open Monday to Saturday from 6:30 AM to 7:00 PM, with priority given to scheduled Physical Education classes and recognized student varsity practices.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-visitor-security",
+      "title": "Campus Safety, ID Policy & Visitor Entry",
+      "category": "Policies & Guidelines",
+      "audience": "All",
+      "status": "authorized",
+      "keywords": [
+        "security",
+        "guard",
+        "id",
+        "visitor",
+        "guest",
+        "safety",
+        "emergency"
+      ],
+      "content": "All students should wear their official BCC ID while on campus. Guests and visitors must check in at the West or East Guard Area (GRD-1W / GRD-1E) upon entering the Main Entrance & Portico. For emergencies or lost-and-found items, report immediately to the Ground Floor Guard Desk or Information Desk.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    },
+    {
+      "id": "kb-draft-orientation",
+      "title": "Upcoming Semester Orientation Draft Notes",
+      "category": "Schedules & Events",
+      "audience": "Students",
+      "status": "draft",
+      "keywords": [
+        "orientation",
+        "freshmen",
+        "welcome week",
+        "registration"
+      ],
+      "content": "Draft placeholder for upcoming freshmen orientation schedule. Pending final date confirmation from the Office of Student Affairs before authorizing for the AI Campus Assistant.",
+      "updatedAt": "2026-12-08T11:12:56.057Z",
+      "updatedBy": "BCC-ADMIN"
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "aud-1796858687311-2c641e",
+      "timestamp": "2026-12-09T23:24:47.311Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in via unified login portal."
+    },
+    {
+      "id": "aud-1796820925385-619be6",
+      "timestamp": "2026-12-09T12:55:25.385Z",
+      "actor": "BCC-ADMIN",
+      "action": "UPDATE",
+      "module": "Campus Directory",
+      "summary": "Updated OFFICE (RM-101)."
+    },
+    {
+      "id": "aud-1796820868409-7676b6",
+      "timestamp": "2026-12-09T12:54:28.409Z",
+      "actor": "BCC-ADMIN",
+      "action": "UPDATE",
+      "module": "Campus Directory",
+      "summary": "Updated OFFICE (RM-101)."
+    },
+    {
+      "id": "aud-1796820759698-b38d3c",
+      "timestamp": "2026-12-09T12:52:39.698Z",
+      "actor": "BCC-ADMIN",
+      "action": "UPDATE",
+      "module": "Campus Directory",
+      "summary": "Updated OFFICE (RM-111)."
+    },
+    {
+      "id": "aud-1796820752771-e74f4d",
+      "timestamp": "2026-12-09T12:52:32.771Z",
+      "actor": "BCC-ADMIN",
+      "action": "UPDATE",
+      "module": "Campus Directory",
+      "summary": "Updated OFFICE (RM-101)."
+    },
+    {
+      "id": "aud-1796820682830-c26713",
+      "timestamp": "2026-12-09T12:51:22.830Z",
+      "actor": "BCC-ADMIN",
+      "action": "UPDATE",
+      "module": "Campus Directory",
+      "summary": "Updated OFFICE (RM-111)."
+    },
+    {
+      "id": "aud-1796820455016-62b26e",
+      "timestamp": "2026-12-09T12:47:35.016Z",
+      "actor": "BCC-ADMIN",
+      "action": "UPDATE",
+      "module": "Campus Directory",
+      "summary": "Updated OFFICE (RM-101)."
+    },
+    {
+      "id": "aud-1796820351130-4de67f",
+      "timestamp": "2026-12-09T12:45:51.131Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in via unified login portal."
+    },
+    {
+      "id": "aud-1796796765693-3d82d6",
+      "timestamp": "2026-12-09T06:12:45.693Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in via unified login portal."
+    },
+    {
+      "id": "aud-1796782516535-571624",
+      "timestamp": "2026-12-09T02:15:16.535Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in via unified login portal."
+    },
+    {
+      "id": "aud-1796729287828-9b60b4",
+      "timestamp": "2026-12-08T11:28:07.828Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGOUT",
+      "module": "Authentication",
+      "summary": "Administrator signed out."
+    },
+    {
+      "id": "aud-1796729062966-4ca3b2",
+      "timestamp": "2026-12-08T11:24:22.966Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in via unified login portal."
+    },
+    {
+      "id": "aud-1796729028272-443f2a",
+      "timestamp": "2026-12-08T11:23:48.272Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGOUT",
+      "module": "Authentication",
+      "summary": "Administrator signed out."
+    },
+    {
+      "id": "aud-1796729028209-06914f",
+      "timestamp": "2026-12-08T11:23:48.209Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in via unified login portal."
+    },
+    {
+      "id": "aud-1796728878443-b38fd4",
+      "timestamp": "2026-12-08T11:21:18.443Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in securely."
+    },
+    {
+      "id": "aud-1796728837619-213ccc",
+      "timestamp": "2026-12-08T11:20:37.619Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGOUT",
+      "module": "Authentication",
+      "summary": "Administrator signed out."
+    },
+    {
+      "id": "aud-1796728837425-093e4a",
+      "timestamp": "2026-12-08T11:20:37.425Z",
+      "actor": "BCC-ADMIN",
+      "action": "DELETE",
+      "module": "AI Knowledge Base",
+      "summary": "Deleted \"Quantum Telescope Policy\"."
+    },
+    {
+      "id": "aud-1796728837252-bfd5b1",
+      "timestamp": "2026-12-08T11:20:37.262Z",
+      "actor": "BCC-ADMIN",
+      "action": "STATUS",
+      "module": "AI Knowledge Base",
+      "summary": "Set \"Quantum Telescope Policy\" to authorized."
+    },
+    {
+      "id": "aud-1796728837051-808c40",
+      "timestamp": "2026-12-08T11:20:37.051Z",
+      "actor": "BCC-ADMIN",
+      "action": "CREATE",
+      "module": "AI Knowledge Base",
+      "summary": "Added \"Quantum Telescope Policy\" (draft)."
+    },
+    {
+      "id": "aud-1796728836920-e2bf95",
+      "timestamp": "2026-12-08T11:20:36.920Z",
+      "actor": "BCC-ADMIN",
+      "action": "DELETE",
+      "module": "AI Knowledge Base",
+      "summary": "Deleted \"Quantum Telescope Policy\"."
+    },
+    {
+      "id": "aud-1796728836882-e6928a",
+      "timestamp": "2026-12-08T11:20:36.882Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in securely."
+    },
+    {
+      "id": "aud-1796728776475-41447d",
+      "timestamp": "2026-12-08T11:19:36.475Z",
+      "actor": "BCC-ADMIN",
+      "action": "CREATE",
+      "module": "AI Knowledge Base",
+      "summary": "Added \"Quantum Telescope Policy\" (draft)."
+    },
+    {
+      "id": "aud-1796728776458-59b773",
+      "timestamp": "2026-12-08T11:19:36.458Z",
+      "actor": "BCC-ADMIN",
+      "action": "DELETE",
+      "module": "AI Knowledge Base",
+      "summary": "Deleted \"Quantum Telescope Policy\"."
+    },
+    {
+      "id": "aud-1796728776427-b81a14",
+      "timestamp": "2026-12-08T11:19:36.427Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in securely."
+    },
+    {
+      "id": "aud-1796728761203-87e2ad",
+      "timestamp": "2026-12-08T11:19:21.204Z",
+      "actor": "BCC-ADMIN",
+      "action": "CREATE",
+      "module": "AI Knowledge Base",
+      "summary": "Added \"Quantum Telescope Policy\" (draft)."
+    },
+    {
+      "id": "aud-1796728761158-5f39d7",
+      "timestamp": "2026-12-08T11:19:21.158Z",
+      "actor": "BCC-ADMIN",
+      "action": "DELETE",
+      "module": "Campus Directory",
+      "summary": "Removed Test Robotics Lab (TEST-999)."
+    },
+    {
+      "id": "aud-1796728761068-935b33",
+      "timestamp": "2026-12-08T11:19:21.069Z",
+      "actor": "BCC-ADMIN",
+      "action": "CREATE",
+      "module": "Campus Directory",
+      "summary": "Added facility Test Robotics Lab (TEST-999)."
+    },
+    {
+      "id": "aud-1796728760998-e268f9",
+      "timestamp": "2026-12-08T11:19:20.999Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in securely."
+    },
+    {
+      "id": "aud-1796728738373-7018d9",
+      "timestamp": "2026-12-08T11:18:58.373Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in securely."
+    },
+    {
+      "id": "aud-1796728685729-f8f7e0",
+      "timestamp": "2026-12-08T11:18:05.729Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGOUT",
+      "module": "Authentication",
+      "summary": "Administrator signed out."
+    },
+    {
+      "id": "aud-1796728642710-6eaf38",
+      "timestamp": "2026-12-08T11:17:22.710Z",
+      "actor": "BCC-ADMIN",
+      "action": "LOGIN",
+      "module": "Authentication",
+      "summary": "Administrator signed in securely."
+    },
+    {
+      "id": "aud-1796728376062",
+      "timestamp": "2026-12-08T11:12:56.057Z",
+      "actor": "SYSTEM",
+      "action": "INITIALIZE",
+      "module": "Campus Store",
+      "summary": "Initialized BCC Ano Campus directory (100 locations), 3 buildings, and 8 AI knowledge base entries."
+    }
+  ],
+  "aiConfig": {
+    "assistantName": "BCC Campus AI",
+    "welcomeMessage": "Hi! I'm your BCC Ano Campus AI. Ask me for step-by-step room directions, nearest facilities, your class schedule, office hours, or campus guidelines.",
+    "responseStyle": "friendly",
+    "autoNavigateOnDirections": true,
+    "enableScheduleAwareness": true,
+    "enableSpatialDirections": true,
+    "quickPrompts": [
+      "Where is my next class?",
+      "Nearest restroom from here",
+      "Directions to LAB-2F",
+      "Campus & office hours",
+      "What is on the 2nd floor?",
+      "Where are the PWD ramps?"
+    ],
+    "fallbackMessage": "I don't have an authorized campus record specifically matching that question. Try asking about a room code (e.g., 101, 204, LAB-2F), nearest facilities, walking directions, office hours, sports courts, or your class schedule — or visit the Information Desk (INFO-1F).",
+    "updatedAt": null,
+    "updatedBy": null
+  },
+  "aiLogs": [
+    {
+      "id": "ailog-1796821028322-dcf2",
+      "timestamp": "2026-12-09T12:57:08.322Z",
+      "role": "guest",
+      "question": "Directions to OFF-2VP",
+      "intent": "directions",
+      "fallback": false,
+      "matchedLocation": "OFF-2VP",
+      "sourceCount": 1,
+      "latencyMs": 60
+    },
+    {
+      "id": "ailog-1796821008372-55eb",
+      "timestamp": "2026-12-09T12:56:48.372Z",
+      "role": "guest",
+      "question": "What is on the 2nd floor?",
+      "intent": "directory",
+      "fallback": false,
+      "matchedLocation": null,
+      "sourceCount": 1,
+      "latencyMs": 7
+    },
+    {
+      "id": "ailog-1796731820853-24e8",
+      "timestamp": "2026-12-08T12:10:20.854Z",
+      "role": "guest",
+      "question": "Where is my next class?",
+      "intent": "schedule",
+      "fallback": false,
+      "matchedLocation": null,
+      "sourceCount": 0,
+      "latencyMs": 15
+    }
+  ]
+}

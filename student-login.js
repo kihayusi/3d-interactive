@@ -1,4 +1,4 @@
-export function setupStudentLogin(resetCampus){
+export function setupStudentLogin(resetCampus, onSelectRoom){
   const screen=document.querySelector('#login-screen');
   const form=document.querySelector('#student-login');
   const error=document.querySelector('#login-error');
@@ -13,7 +13,11 @@ export function setupStudentLogin(resetCampus){
   const togglePassword=form.querySelector('#toggle-password');
   const idInput=form.elements.id;
   const passwordInput=form.elements.password;
+  const accountBtn=document.querySelector('#account-button');
+  const headerLogout=document.querySelector('#header-logout');
+  const guestBtn=document.querySelector('#guest-login');
   let active=false;
+  let isGuest=false;
 
   function setPasswordVisible(visible){
     passwordInput.type=visible?'text':'password';
@@ -30,10 +34,18 @@ export function setupStudentLogin(resetCampus){
   }
   function setStudent(student){
     active=Boolean(student);
+    isGuest=Boolean(student?.guest);
     document.body.classList.toggle('signed-out',!active);
     world.inert=header.inert=!active;
     screen.hidden=active;
     document.querySelector('#student-name').textContent=student?.name??'';
+    if(accountBtn)accountBtn.hidden=isGuest;
+    if(headerLogout){
+      const label=isGuest?'Sign in':'Log out';
+      const span=headerLogout.querySelector('span');
+      if(span)span.textContent=label;
+      headerLogout.setAttribute('aria-label',label);
+    }
     setPasswordVisible(false);
     if(!active){
       for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
@@ -42,7 +54,7 @@ export function setupStudentLogin(resetCampus){
       idInput.focus();
     }else{
       form.reset();
-      document.querySelector('#account-button').focus();
+      (isGuest?document.querySelector('#finder-button'):accountBtn)?.focus();
     }
     window.dispatchEvent(new Event('resize'));
   }
@@ -78,17 +90,12 @@ export function setupStudentLogin(resetCampus){
       if(!error.hidden)loginError('');
     });
   }
-  document.querySelector('#fill-demo').onclick=()=>{
-    idInput.value='BCC-DEMO';
-    passwordInput.value='CampusDemo1';
-    loginError('');
-    for(const input of [idInput,passwordInput]){
-      input.classList.remove('prefilled');
-      void input.offsetWidth;
-      input.classList.add('prefilled');
-    }
-    submit.focus();
-  };
+  if(guestBtn){
+    guestBtn.onclick=()=>{
+      loginError('');
+      setStudent({id:'GUEST',name:'Guest Visitor',guest:true});
+    };
+  }
   form.onsubmit=async event=>{
     event.preventDefault();
     if(submit.disabled)return;
@@ -111,14 +118,24 @@ export function setupStudentLogin(resetCampus){
         method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({id,password})
       });
+      if(response.status===429){
+        const payload=await response.json().catch(()=>({}));
+        loginError(payload.error||'Too many failed attempts. Please wait and try again.');
+        return;
+      }
       if(response.status===401){
-        loginError('Incorrect Student ID or password. Try the demo credentials below.');
+        loginError('Incorrect Student ID or password. Please try again.');
         passwordInput.focus();
         passwordInput.select();
         return;
       }
       if(!response.ok)throw new Error();
-      setStudent(await response.json());
+      const accountData=await response.json();
+      if(accountData?.role==='admin'){
+        window.location.assign(accountData.redirect||'/admin');
+        return;
+      }
+      setStudent(accountData);
     }catch{loginError('Could not reach the campus server. Try again.');}
     finally{setLoading(false,'Sign in');}
   };
@@ -134,26 +151,54 @@ export function setupStudentLogin(resetCampus){
       if(!active || !account.open)return;
       for(const entry of entries){
         const row=document.createElement('li');
+        const info=document.createElement('div');
+        info.className='class-info';
         const title=document.createElement('strong');
         const detail=document.createElement('small');
         title.textContent=entry.subject;
         detail.textContent=[entry.day,entry.time,entry.room].join(' · ');
-        row.append(title,detail);
+        info.append(title,detail);
+        row.append(info);
+        if(onSelectRoom && entry.room){
+          const navBtn=document.createElement('button');
+          navBtn.type='button';
+          navBtn.className='schedule-locate';
+          navBtn.textContent='Locate';
+          navBtn.setAttribute('aria-label',`Set ${entry.room} as destination`);
+          navBtn.onclick=()=>{
+            account.close();
+            onSelectRoom(entry.room);
+          };
+          row.append(navBtn);
+        }
         list.append(row);
       }
       status.textContent='';
     }catch{status.textContent='Could not load your timetable. Reopen Schedule to retry.';}
   };
-  document.querySelector('#logout').onclick=async ()=>{
+  async function handleLogout(triggerBtn){
+    if(isGuest){
+      loginError('');
+      setStudent(null);
+      return;
+    }
+    if(triggerBtn)triggerBtn.disabled=true;
     try{
       const response=await fetch('/api/student/logout',{method:'POST'});
       if(!response.ok)throw new Error();
       loginError('');
       setStudent(null);
-    }catch{status.textContent='Could not sign out. Please try again.';}
-  };
+    }catch{
+      if(account.open)status.textContent='Could not log out. Please try again.';
+    }finally{
+      if(triggerBtn)triggerBtn.disabled=false;
+    }
+  }
+  for(const btn of [document.querySelector('#logout'),headerLogout]){
+    if(btn)btn.onclick=()=>handleLogout(btn);
+  }
   window.addEventListener('focus',()=>{
-    if(active)fetch('/api/student/session').then(response=>{
+    if(active && !isGuest)fetch('/api/student/session').then(response=>{
       if(response.status===401)setStudent(null);
     }).catch(()=>{});
   });

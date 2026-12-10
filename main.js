@@ -3,14 +3,24 @@ import { buildFirstFloor } from './first-floor.js';
 import { buildUpperFloors } from './upper-floors.js';
 import { findStairwell, resolveStairHeight } from './stairs.js';
 import { buildCampusCourts } from './courts.js';
+import { createCampusDirectory, findLocationByRoomCode } from './campus-directory.js';
+import { createDestinationGuide } from './destination-guide.js';
+import { setupRoomFinder } from './room-finder.js';
+import { setupCampusAI } from './campus-ai.js';
 import { buildFrontEntrance } from './front-entrance.js';
 import {setupStudentLogin} from './student-login.js';
 import {setupWardrobe} from './wardrobe.js';
+import { createAvatar } from './avatar-clothes.js';
 import { createCampusCats } from './cats.js';
 import { createScenery } from './scenery.js';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// Start the directory request while the outdoor scene is being built.
+const campusDataRequest = fetch('/api/public/campus', { signal: AbortSignal.timeout(5000) })
+  .then(response => response.ok ? response.json() : null)
+  .catch(() => null);
 
 const world = document.querySelector('#world');
 const renderer = new T.WebGLRenderer({antialias:true});
@@ -133,9 +143,30 @@ box(cream,0,10.18,-4,32.3,.46,8.3);
 for(let i=-6;i<=6;i+=2)box(gold,i*2.4,10.18,.18,2.4,.46,.15);
 const arch=new T.Shape();arch.moveTo(-2,0);arch.lineTo(-2,.35);arch.quadraticCurveTo(0,2,2,.35);arch.lineTo(2,0);arch.closePath();
 part(new T.ExtrudeGeometry(arch,{depth:.45,bevelEnabled:false}),cream,0,10.08,1.34,1,1,1);
-ball(gold,0,10.65,1.84,.27,.27,.065);
+
 box(cream,0,.012,1.05,7.9,.05,2.1);
 modelTransform=null;
+{
+  const sealTex=new T.TextureLoader().load('/bcc-logo.png');
+  sealTex.colorSpace=T.SRGBColorSpace;
+  sealTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const sealZ=1.79*(buildingDepth/8)+.06;
+  const sealY=10.68*buildingVerticalScale;
+  const sealBacking=new T.Mesh(
+    new T.CylinderGeometry(.92,.92,.14,40),
+    new T.MeshStandardMaterial({color:gold,roughness:.45,metalness:.25})
+  );
+  sealBacking.rotation.x=Math.PI/2;
+  sealBacking.position.set(0,sealY,sealZ);
+  sealBacking.castShadow=true;
+  scene.add(sealBacking);
+  const sealFace=new T.Mesh(
+    new T.CircleGeometry(.86,40),
+    new T.MeshStandardMaterial({map:sealTex,roughness:.55})
+  );
+  sealFace.position.set(0,sealY,sealZ+.085);
+  scene.add(sealFace);
+}
 for(let level=1;level<=3;level++){
   const y=level*2.5*buildingVerticalScale;
   const h=.1*buildingVerticalScale;
@@ -207,8 +238,11 @@ for(const side of [-1,1]){
 }
 
 buildFrontEntrance(scene,obstacle);
-buildFirstFloor(scene,(x,z,w,d)=>registerFloorObstacle(0,x,z,w,d),storeyHeight);
-buildUpperFloors(scene,registerFloorObstacle,storeyHeight);
+const campusData = await campusDataRequest;
+const campusDirectory = Array.isArray(campusData?.locations) ? campusData.locations : createCampusDirectory(storeyHeight);
+const rooms = new Map(campusDirectory.map(room => [room.id, room]));
+buildFirstFloor(scene,(x,z,w,d)=>registerFloorObstacle(0,x,z,w,d),storeyHeight,rooms);
+buildUpperFloors(scene,registerFloorObstacle,storeyHeight,rooms);
 for(const [color,geos] of batches){
   const geometry=mergeGeometries(geos.map(g=>g.index ? g.toNonIndexed() : g));
   const mesh=new T.Mesh(geometry,materials.get(color));
@@ -217,41 +251,9 @@ for(const [color,geos] of batches){
 }
 batches.clear();
 
-const avatar=new T.Group();
+const { avatar, legs, wardrobeMaterials } = createAvatar();
+const followHeight=1.2;
 avatar.position.set(0,.13,9.5);scene.add(avatar);
-const wardrobeMaterials={};
-function wearable(slot, mesh){
-  wardrobeMaterials[slot] ??= mesh.material.clone();
-  mesh.material=wardrobeMaterials[slot];
-  return mesh;
-}
-const skin=0xdba77f,hair=0x44382e,uniform=0x296550;
-wearable('shirt',ball(uniform,0,.82,0,.33,.43,.23,avatar));
-wearable('skin',ball(skin,0,1.49,0,.48,.48,.42,avatar));
-wearable('hair',ball(hair,0,1.73,-.05,.50,.34,.43,avatar));
-for(const [name,pieces] of Object.entries({
-  bob:[[-.37,1.45,-.06,.15,.36,.29],[.37,1.45,-.06,.15,.36,.29],[0,1.46,-.27,.43,.38,.22]],
-  bun:[[0,1.97,-.21,.25,.24,.22]],
-})){
-  const style=new T.Group();style.name=name;style.visible=false;avatar.add(style);
-  for(const piece of pieces)wearable('hair',ball(hair,...piece,style));
-}
-for(const side of [-1,1]){
-  wearable('hair',ball(hair,side*.38,1.52,-.04,.13,.23,.29,avatar));
-  ball(0x312e2b,side*.17,1.5,.39,.043,.061,.033,avatar);
-  ball(0xfff7df,side*.17+.009,1.52,.416,.012,.016,.01,avatar);
-  wearable('skin',ball(skin,side*.34,.8,.015,.106,.235,.11,avatar));
-  wearable('shirt',ball(uniform,side*.32,.97,0,.136,.16,.14,avatar));
-  const sleeve=wearable('shirt',ball(uniform,side*.34,.84,.015,.121,.199,.125,avatar));
-  sleeve.name='longSleeve';sleeve.visible=false;
-}
-box(0xf9edd4,0,1.12,.17,.23,.13,.08,avatar);
-ball(0x9b6849,0,.84,-.21,.26,.28,.12,avatar);
-const legs=[-1,1].map(side=>{
- const leg=new T.Group();leg.position.set(side*.145,.56,0);avatar.add(leg);
- wearable('pants',ball(0x3a4d55,0,-.19,0,.13,.235,.13,leg));
- ball(0x3d3630,0,-.42,.052,.14,.095,.19,leg);return leg;
-});
 function canStepTo(x,z,footY){
   const stair=findStairwell(x,z);
   if(stair)return resolveStairHeight(stair,x,z,footY,storeyHeight);
@@ -268,7 +270,7 @@ function reset(){
   const aspect=world.clientWidth/world.clientHeight;
   currentFloor=0;
   avatar.position.set(0,.13,9.5);
-  orbit.target.set(0,4,-7);
+  orbit.target.set(0,.13+followHeight,9.5);
     const distance=Math.min(190,Math.max(74,118/aspect));
   camera.position.copy(orbit.target).addScaledVector(new T.Vector3(.45,.43,.81).normalize(),distance);
   orbit.update();
@@ -280,6 +282,7 @@ document.querySelector('#help').onclick=()=>{const tips=document.querySelector('
 const keys=new Set(), axis=new T.Vector2();
 setupWardrobe(avatar,wardrobeMaterials,()=>{keys.clear();axis.set(0,0);});
 const chatInput=document.querySelector('#chat-input');
+const chatForm=document.querySelector('#chat-form');
 const messages=document.querySelector('#messages');
 const bubble=document.querySelector('#speech-bubble');
 const bubbleAnchor=new T.Vector3();
@@ -298,7 +301,7 @@ function positionBubble(view,time){
   bubble.style.opacity=Math.min(1,(bubbleUntil-time)/400);
 }
 chatInput.addEventListener('focus',()=>keys.clear());
-document.querySelector('#chat-form').addEventListener('submit',event=>{
+chatForm.addEventListener('submit',event=>{
   event.preventDefault();
   const message=chatInput.value.trim();
   if(!message)return;
@@ -329,7 +332,63 @@ pad.onlostpointercapture=()=>{axis.set(0,0);pad.firstChild.style.transform='';};
 const forward=new T.Vector3(),right=new T.Vector3(),delta=new T.Vector3();
 const indoorView=createIndoorView(renderer.domElement);
 const cameraHint=document.querySelector('#camera-hint');
-let last=0,phase=0;
+const destinationGuide=createDestinationGuide(scene,storeyHeight);
+const campusNoticeEl=document.querySelector('#campus-notice');
+const campusNoticeTitle=document.querySelector('#campus-notice-title');
+const campusNoticeText=document.querySelector('#campus-notice-text');
+document.querySelector('#campus-notice-close')?.addEventListener('click',()=>{
+  if(campusNoticeEl)campusNoticeEl.hidden=true;
+});
+function travelToPlace(place){
+  keys.clear();
+  axis.set(0,0);
+  currentFloor=place.floor;
+  const targetY=place.floor*storeyHeight+.13;
+  avatar.position.set(place.entry.x,targetY,place.entry.z);
+  avatar.rotation.y=place.lookYaw??0;
+  if(place.indoor){
+    indoorView.setYaw(place.lookYaw??0);
+    orbit.target.set(place.position.x,targetY+1.4,place.position.z);
+    camera.position.set(place.entry.x,targetY+8,place.entry.z+14);
+  }else{
+    orbit.target.set(place.entry.x,targetY+followHeight,place.entry.z);
+    const offset=new T.Vector3(14,16,22);
+    camera.position.copy(orbit.target).add(offset);
+    followSnap=true;
+    orbit.update();
+  }
+}
+const roomFinder=setupRoomFinder({
+  directory:campusDirectory,
+  guide:destinationGuide,
+  getAvatarState:()=>({position:avatar.position,floor:currentFloor}),
+  onTravel:travelToPlace,
+  onStopWalking:()=>{keys.clear();axis.set(0,0);}
+});
+const campusAI=setupCampusAI({
+  directory:campusDirectory,
+  getAvatarContext:()=>{
+    const p=avatar.position;
+    const inside=p.z<0 && p.z>-buildingDepth && Math.abs(p.x)<buildingWidth/2;
+    return {x:p.x,y:p.y,z:p.z,floor:inside?currentFloor:0,inside};
+  },
+  getActiveDestination:()=>destinationGuide.getDestination(),
+  onNavigate:place=>roomFinder.selectDestination(place),
+  onTravel:travelToPlace,
+  onStopWalking:()=>{keys.clear();axis.set(0,0);}
+});
+if (campusData?.aiConfig) campusAI.applyConfig(campusData.aiConfig);
+const campusInfo = campusData?.campusInfo;
+if (campusNoticeEl && campusInfo?.announcementEnabled && campusInfo.announcementText) {
+  campusNoticeTitle.textContent = campusInfo.announcementTitle || 'Campus Notice';
+  campusNoticeText.textContent = campusInfo.announcementText;
+  campusNoticeEl.hidden = false;
+}
+let last=0,phase=0,lastAiPillUpdate=0;
+// Outdoor camera follow: keep the orbit target locked onto the avatar.
+const walkMaxDistance=42;
+const followTarget=new T.Vector3(), followShift=new T.Vector3();
+let followSnap=true;
 renderer.setAnimationLoop(time=>{
  const dt=Math.min((time-last)/1000,.05);last=time;
  const pressed=(a,b)=>Number(keys.has(a)||keys.has(b));
@@ -358,20 +417,35 @@ renderer.setAnimationLoop(time=>{
    orbit.enabled=!inside;
    avatar.visible=!inside;
    cameraHint.textContent=inside?'Drag to look around':'Drag to orbit';
+   if(!inside)followSnap=true;
+ }
+ if(!inside){
+   followTarget.set(p.x,p.y+followHeight,p.z);
+   followShift.subVectors(followTarget,orbit.target).multiplyScalar(followSnap?1:1-Math.exp(-dt*10));
+   orbit.target.add(followShift);camera.position.add(followShift);
+   followSnap=false;
+   // While walking, ease in from far overview distances so the character stays readable.
+   if(x||z){
+     const dist=camera.position.distanceTo(orbit.target);
+     if(dist>walkMaxDistance){
+       const next=dist+(walkMaxDistance-dist)*(1-Math.exp(-dt*2.5));
+       camera.position.sub(orbit.target).multiplyScalar(next/dist).add(orbit.target);
+     }
+   }
+   orbit.update();
  }
  const view=inside?indoorView.camera:camera;
+ const navStatus=destinationGuide.update(time,dt,p,currentFloor,inside,view);
+ roomFinder.updateHud(navStatus);
+ if(campusAI.isOpen() && time-lastAiPillUpdate>900){
+   lastAiPillUpdate=time;
+   campusAI.refreshSpatialPill();
+ }
  updateCats(time,dt);
  updateScenery(time,dt,view,inside);
  renderer.render(scene,view);
  if(inside)bubble.hidden=true; else positionBubble(view,time);
 });
-
-
-
-
-
-
-
 
 setupStudentLogin(()=>{
   keys.clear();
@@ -381,5 +455,12 @@ setupStudentLogin(()=>{
   bubbleUntil=0;
   bubble.hidden=true;
   document.querySelector('#tips').hidden=true;
+  roomFinder.clearDestination();
+  campusAI.close();
+  campusAI.reset();
   reset();
+},roomCode=>{
+  const match=findLocationByRoomCode(campusDirectory,roomCode);
+  if(match)roomFinder.selectDestination(match);
+  else roomFinder.open();
 });

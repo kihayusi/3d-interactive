@@ -5,6 +5,7 @@ export function createIndoorView(canvas) {
   camera.rotation.order = 'YXZ';
   let active = false;
   let drag;
+  let pendingYaw = null;
 
   canvas.addEventListener('pointerdown', event => {
     if (!active || drag || event.button !== 0) return;
@@ -24,8 +25,18 @@ export function createIndoorView(canvas) {
 
   return {
     camera,
+    setYaw(yaw) {
+      pendingYaw = yaw;
+      camera.rotation.set(0, yaw, 0);
+    },
     update(inside, position, aspect) {
-      if (inside && !active) camera.rotation.set(0, 0, 0);
+      if (inside && !active) {
+        camera.rotation.set(0, pendingYaw ?? 0, 0);
+        pendingYaw = null;
+      } else if (inside && pendingYaw !== null) {
+        camera.rotation.set(0, pendingYaw, 0);
+        pendingYaw = null;
+      }
       if (!inside && drag) {
         if (canvas.hasPointerCapture(drag.id)) canvas.releasePointerCapture(drag.id);
         drag = undefined;

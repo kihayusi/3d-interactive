@@ -1,3 +1,4 @@
+import { furnishRoomLayout } from './room-furniture.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { STAIRWELLS, addWalkableStairGeometry } from './stairs.js';
@@ -8,20 +9,20 @@ import { STAIRWELLS, addWalkableStairGeometry } from './stairs.js';
 // - South: West Stairs / Elec / Storage / Restrooms, 6 classrooms,
 //          Upper Lobby, Vice Pres. Office, Employee's Area, Pres. Office,
 //          East Elec / Storage / Restrooms / East Stairs
-export function buildUpperFloors(scene, registerFloorObstacle, storeyHeight) {
+export function buildUpperFloors(scene, registerFloorObstacle, storeyHeight, rooms = new Map()) {
   const floorGroups = [];
 
   for (let floorNum = 2; floorNum <= 4; floorNum++) {
     const levelIndex = floorNum - 1; // 1, 2, 3
     const baseY = levelIndex * storeyHeight;
     const obstacle = (x, z, w, d) => registerFloorObstacle(levelIndex, x, z, w, d);
-    floorGroups.push(buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight));
+    floorGroups.push(buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight, rooms));
   }
 
   return floorGroups;
 }
 
-function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight) {
+function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight, rooms) {
   const cube = new T.BoxGeometry();
   const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 10);
   const batches = new Map();
@@ -184,7 +185,7 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight) {
     ctx.font = 'bold 38px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2, canvas.width - 42);
 
     const tex = new T.CanvasTexture(canvas);
     tex.colorSpace = T.SRGBColorSpace;
@@ -264,7 +265,9 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight) {
   // =========================================================================
   // 2. CLASSROOMS (14 per floor: x01-x14)
   // =========================================================================
-  function furnishClassroom(x1, x2, z1, z2, label, isNorth) {
+  function furnishClassroom(x1, x2, z1, z2, number, isNorth) {
+    const room = rooms.get(`rm-${number}`);
+    const label = room?.name || `Classroom ${number}`;
     const cx = (x1 + x2) / 2;
     const minZ = Math.min(z1, z2);
     const maxZ = Math.max(z1, z2);
@@ -274,6 +277,17 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight) {
       for (const lx of [cx - 2.1, cx + 2.1]) {
         box(C.lightPanel, lx, CEIL_Y, lz, 1.6, 0.05, 0.4, { emissive: true });
       }
+    }
+
+    if (isNorth) {
+      roomSign(label, cx, 2.62, Z.corrN + 0.12, 0, 1.85, 0.34);
+    } else {
+      roomSign(label, cx, 2.62, Z.corrS - 0.12, Math.PI, 1.85, 0.34);
+    }
+
+    if (room?.roomLayout && room.roomLayout !== 'classroom') {
+      furnishRoomLayout(room.roomLayout, box, obstacle, cx, FLOOR_Y, (minZ + maxZ) / 2, width);
+      return;
     }
 
     const boardX = x1 + 0.14;
@@ -316,33 +330,29 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight) {
     obstacle(blockCenterX, minZ + 2.62, blockW, 1.85);
     obstacle(blockCenterX, maxZ - 2.62, blockW, 1.85);
 
-    if (isNorth) {
-      roomSign(label, cx, 2.62, Z.corrN + 0.12, 0, 1.85, 0.34);
-    } else {
-      roomSign(label, cx, 2.62, Z.corrS - 0.12, Math.PI, 1.85, 0.34);
-    }
+
   }
 
   const pfx = floorNum * 100;
   const northRooms = [
-    [X.A, X.C, `CLASSROOM ${pfx + 1}`],
-    [X.C, X.E, `CLASSROOM ${pfx + 2}`],
-    [X.E, X.G, `CLASSROOM ${pfx + 3}`],
-    [X.G, X.I, `CLASSROOM ${pfx + 4}`],
-    [X.M, X.O, `CLASSROOM ${pfx + 5}`],
-    [X.O, X.Q, `CLASSROOM ${pfx + 6}`],
-    [X.Q, X.S, `CLASSROOM ${pfx + 7}`],
-    [X.S, X.U, `CLASSROOM ${pfx + 8}`],
+    [X.A, X.C, pfx + 1],
+    [X.C, X.E, pfx + 2],
+    [X.E, X.G, pfx + 3],
+    [X.G, X.I, pfx + 4],
+    [X.M, X.O, pfx + 5],
+    [X.O, X.Q, pfx + 6],
+    [X.Q, X.S, pfx + 7],
+    [X.S, X.U, pfx + 8],
   ];
 
   const northWestDoors = [];
   const northEastDoors = [];
-  for (const [x1, x2, label] of northRooms) {
+  for (const [x1, x2, number] of northRooms) {
     const d1 = x1 + 1.35;
     const d2 = x2 - 1.35;
     if (x2 <= X.I + 0.01) northWestDoors.push(d1, d2);
     else northEastDoors.push(d1, d2);
-    furnishClassroom(x1, x2, Z.back, Z.corrN, label, true);
+    furnishClassroom(x1, x2, Z.back, Z.corrN, number, true);
   }
   wallX(X.A, X.I, Z.corrN, northWestDoors);
   wallX(X.M, X.U, Z.corrN, northEastDoors);
@@ -351,22 +361,22 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight) {
   }
 
   const southRooms = [
-    [X.C, X.E, `CLASSROOM ${pfx + 9}`],
-    [X.E, X.G, `CLASSROOM ${pfx + 10}`],
-    [X.G, X.I, `CLASSROOM ${pfx + 11}`],
-    [X.M, X.O, `CLASSROOM ${pfx + 12}`],
-    [X.O, X.Q, `CLASSROOM ${pfx + 13}`],
-    [X.Q, X.S, `CLASSROOM ${pfx + 14}`],
+    [X.C, X.E, pfx + 9],
+    [X.E, X.G, pfx + 10],
+    [X.G, X.I, pfx + 11],
+    [X.M, X.O, pfx + 12],
+    [X.O, X.Q, pfx + 13],
+    [X.Q, X.S, pfx + 14],
   ];
 
   const southWestDoors = [];
   const southEastDoors = [];
-  for (const [x1, x2, label] of southRooms) {
+  for (const [x1, x2, number] of southRooms) {
     const d1 = x1 + 1.35;
     const d2 = x2 - 1.35;
     if (x2 <= X.I + 0.01) southWestDoors.push(d1, d2);
     else southEastDoors.push(d1, d2);
-    furnishClassroom(x1, x2, Z.corrS, Z.front, label, false);
+    furnishClassroom(x1, x2, Z.corrS, Z.front, number, false);
   }
   wallX(X.C, X.I, Z.corrS, southWestDoors);
   wallX(X.M, X.S, Z.corrS, southEastDoors);

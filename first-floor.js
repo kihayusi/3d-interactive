@@ -1,3 +1,4 @@
+import { furnishRoomLayout } from './room-furniture.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { STAIRWELLS, addWalkableStairGeometry } from './stairs.js';
@@ -5,7 +6,7 @@ import { STAIRWELLS, addWalkableStairGeometry } from './stairs.js';
 // Builds the full Ground / First Floor interior (Grids A-U, Rows 2-8)
 // inside the 82.5m x 24m building footprint, with batched geometry,
 // collision obstacles, furniture, walkable staircases, and room signage.
-export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625) {
+export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625, rooms = new Map()) {
   const cube = new T.BoxGeometry();
   const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 10);
   const batches = new Map();
@@ -183,7 +184,7 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625) {
     ctx.font = 'bold 40px system-ui, -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2, canvas.width - 42);
 
     const tex = new T.CanvasTexture(canvas);
     tex.colorSpace = T.SRGBColorSpace;
@@ -277,7 +278,9 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625) {
   // =========================================================================
   // 2. CLASSROOMS (14 total: 8 North + 6 South)
   // =========================================================================
-  function furnishClassroom(x1, x2, z1, z2, label, isNorth) {
+  function furnishClassroom(x1, x2, z1, z2, number, isNorth) {
+    const room = rooms.get(`rm-${number}`);
+    const label = room?.name || `Classroom ${number}`;
     const cx = (x1 + x2) / 2;
     const minZ = Math.min(z1, z2);
     const maxZ = Math.max(z1, z2);
@@ -288,6 +291,17 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625) {
       for (const lx of [cx - 2.1, cx + 2.1]) {
         box(C.lightPanel, lx, CEIL_Y, lz, 1.6, 0.05, 0.4, { emissive: true });
       }
+    }
+
+    if (isNorth) {
+      roomSign(label, cx, 2.68, Z.corrN + 0.12, 0, 1.85, 0.34);
+    } else {
+      roomSign(label, cx, 2.68, Z.corrS - 0.12, Math.PI, 1.85, 0.34);
+    }
+
+    if (room?.roomLayout && room.roomLayout !== 'classroom') {
+      furnishRoomLayout(room.roomLayout, box, obstacle, cx, FLOOR_Y, (minZ + maxZ) / 2, width);
+      return;
     }
 
     // Chalkboard mounted on the left (west) interior wall of each classroom
@@ -342,35 +356,30 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625) {
     obstacle(blockCenterX, minZ + 2.62, blockW, 1.85);
     obstacle(blockCenterX, maxZ - 2.62, blockW, 1.85);
 
-    // Room sign facing the corridor
-    if (isNorth) {
-      roomSign(label, cx, 2.68, Z.corrN + 0.12, 0, 1.85, 0.34);
-    } else {
-      roomSign(label, cx, 2.68, Z.corrS - 0.12, Math.PI, 1.85, 0.34);
-    }
+
   }
 
   // North Classrooms (Row 5 to Row 8): A-C, C-E, E-G, G-I, M-O, O-Q, Q-S, S-U
   const northRooms = [
-    [X.A, X.C, 'CLASSROOM 101'],
-    [X.C, X.E, 'CLASSROOM 102'],
-    [X.E, X.G, 'CLASSROOM 103'],
-    [X.G, X.I, 'CLASSROOM 104'],
-    [X.M, X.O, 'CLASSROOM 105'],
-    [X.O, X.Q, 'CLASSROOM 106'],
-    [X.Q, X.S, 'CLASSROOM 107'],
-    [X.S, X.U, 'CLASSROOM 108'],
+    [X.A, X.C, 101],
+    [X.C, X.E, 102],
+    [X.E, X.G, 103],
+    [X.G, X.I, 104],
+    [X.M, X.O, 105],
+    [X.O, X.Q, 106],
+    [X.Q, X.S, 107],
+    [X.S, X.U, 108],
   ];
 
   // Build north corridor wall with 2 doors per classroom
   const northWestDoors = [];
   const northEastDoors = [];
-  for (const [x1, x2, label] of northRooms) {
+  for (const [x1, x2, number] of northRooms) {
     const d1 = x1 + 1.35;
     const d2 = x2 - 1.35;
     if (x2 <= X.I + 0.01) northWestDoors.push(d1, d2);
     else northEastDoors.push(d1, d2);
-    furnishClassroom(x1, x2, Z.back, Z.corrN, label, true);
+    furnishClassroom(x1, x2, Z.back, Z.corrN, number, true);
   }
   wallX(X.A, X.I, Z.corrN, northWestDoors);
   wallX(X.M, X.U, Z.corrN, northEastDoors);
@@ -382,22 +391,22 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625) {
 
   // South Classrooms (Row 2 to Row 4): C-E, E-G, G-I, M-O, O-Q, Q-S
   const southRooms = [
-    [X.C, X.E, 'CLASSROOM 109'],
-    [X.E, X.G, 'CLASSROOM 110'],
-    [X.G, X.I, 'CLASSROOM 111'],
-    [X.M, X.O, 'CLASSROOM 112'],
-    [X.O, X.Q, 'CLASSROOM 113'],
-    [X.Q, X.S, 'CLASSROOM 114'],
+    [X.C, X.E, 109],
+    [X.E, X.G, 110],
+    [X.G, X.I, 111],
+    [X.M, X.O, 112],
+    [X.O, X.Q, 113],
+    [X.Q, X.S, 114],
   ];
 
   const southWestDoors = [];
   const southEastDoors = [];
-  for (const [x1, x2, label] of southRooms) {
+  for (const [x1, x2, number] of southRooms) {
     const d1 = x1 + 1.35;
     const d2 = x2 - 1.35;
     if (x2 <= X.I + 0.01) southWestDoors.push(d1, d2);
     else southEastDoors.push(d1, d2);
-    furnishClassroom(x1, x2, Z.corrS, Z.front, label, false);
+    furnishClassroom(x1, x2, Z.corrS, Z.front, number, false);
   }
   wallX(X.C, X.I, Z.corrS, southWestDoors);
   wallX(X.M, X.S, Z.corrS, southEastDoors);

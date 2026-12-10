@@ -1,4 +1,5 @@
 {
+  "buildPath": "code",
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
@@ -11,6 +12,15 @@
         ],
         "createdAt": "2026-11-28T05:18:17.421Z",
         "reason": "Codex review: the only matching HTML text is Interactive in the campus accessibility label; the file declares no font."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "admin.html"
+        ],
+        "createdAt": "2026-12-09T02:12:20.283Z",
+        "reason": "Design review: both scroll wrappers frame full-width tables whose cells supply the text inset."
       }
     ]
   }
