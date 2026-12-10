@@ -9,6 +9,7 @@ import { setupRoomFinder } from './rooms/room-finder.js';
 import { setupCampusAI } from './features/campus-ai.js';
 import { buildFrontEntrance } from './campus/front-entrance.js';
 import {setupStudentLogin} from './features/student-login.js';
+import {setupCampusPresence} from './features/campus-presence.js';
 import {setupWardrobe} from './features/wardrobe.js';
 import { createAvatar } from './features/avatar-clothes.js';
 import { createCampusCats } from './campus/cats.js';
@@ -364,13 +365,21 @@ const roomFinder=setupRoomFinder({
   onTravel:travelToPlace,
   onStopWalking:()=>{keys.clear();axis.set(0,0);}
 });
+function isIndoors({x,z}){
+  return z<0 && z>-buildingDepth && Math.abs(x)<buildingWidth/2;
+}
+function getAvatarContext(){
+  const {x,y,z}=avatar.position;
+  const inside=isIndoors(avatar.position);
+  return {x,y,z,floor:inside?currentFloor:0,inside};
+}
+const hairStylePicker=document.querySelector('#wardrobe [name="style"]');
+const campusPresence=setupCampusPresence(scene,()=>({
+  ...getAvatarContext(), yaw:avatar.rotation.y, hairstyle:hairStylePicker.value,
+}));
 const campusAI=setupCampusAI({
   directory:campusDirectory,
-  getAvatarContext:()=>{
-    const p=avatar.position;
-    const inside=p.z<0 && p.z>-buildingDepth && Math.abs(p.x)<buildingWidth/2;
-    return {x:p.x,y:p.y,z:p.z,floor:inside?currentFloor:0,inside};
-  },
+  getAvatarContext,
   getActiveDestination:()=>destinationGuide.getDestination(),
   onNavigate:place=>roomFinder.selectDestination(place),
   onTravel:travelToPlace,
@@ -410,7 +419,7 @@ renderer.setAnimationLoop(time=>{
  }
  legs.forEach((leg,i)=>leg.rotation.x=(x||z)?Math.sin(phase+i*Math.PI)*.52:0);
  const p=avatar.position;
- const inside=p.z<0 && p.z>-buildingDepth && Math.abs(p.x)<buildingWidth/2;
+ const inside=isIndoors(p);
  indoorView.update(inside,p,camera.aspect);
  if(inside===orbit.enabled){
    orbit.enabled=!inside;
@@ -441,6 +450,7 @@ renderer.setAnimationLoop(time=>{
  }
  updateCats(time,dt);
  updateScenery(time,dt,view,inside);
+ campusPresence.update(time,dt,p,currentFloor,inside);
  renderer.render(scene,view);
  if(inside)bubble.hidden=true; else positionBubble(view,time);
 });
@@ -461,4 +471,7 @@ setupStudentLogin(()=>{
   const match=findLocationByRoomCode(campusDirectory,roomCode);
   if(match)roomFinder.selectDestination(match);
   else roomFinder.open();
-},loadAvatarAppearance);
+},student=>{
+  loadAvatarAppearance(student);
+  campusPresence.setStudent(student);
+});

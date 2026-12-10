@@ -408,6 +408,9 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
     createInitialStore: () => createInitialStore(adminId),
   });
   const sessions = createCampusSessions(request, secretKey);
+  const presenceScope = vercel
+    ? (env.VERCEL_ENV === 'preview' ? env.VERCEL_URL || 'preview' : 'production')
+    : 'local';
 
   function makeCookieHeader(req, name, value, maxAgeSeconds) {
     const secure = vercel || req.socket?.encrypted;
@@ -535,6 +538,26 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
         await sessions.revoke('student', token);
         res.setHeader('Set-Cookie', makeCookieHeader(req, 'bcc_session', '', 0));
         return reply(200, {});
+      }
+      if (req.method === 'POST' && pathname === '/api/student/presence') {
+        if (!token) return reply(401, {});
+        const parsed = await readJsonBody(req, 1024);
+        if (parsed.errorCode) return reply(parsed.errorCode, { error: 'Invalid presence payload.' });
+        const { x, y, z, yaw, floor, inside, hairstyle } = parsed.data ?? {};
+        if (![x, y, z, yaw].every(Number.isFinite) || Math.abs(x) > 256 || Math.abs(z) > 256 ||
+            y < -2 || y > 20 || !Number.isInteger(floor) || floor < 0 || floor > 3 ||
+            typeof inside !== 'boolean' || (!inside && floor !== 0) ||
+            !['short', 'bob', 'bun'].includes(hairstyle)) {
+          return reply(400, { error: 'Invalid avatar position or appearance.' });
+        }
+        const peers = await sessions.syncPresence(token, presenceScope, {
+          x, y, z, yaw: Math.atan2(Math.sin(yaw), Math.cos(yaw)), floor, inside, hairstyle,
+        });
+        if (!peers) return reply(401, {});
+        return reply(200, peers.flatMap(({ player_id, account_id, pose }) => {
+          const peer = students.get(account_id);
+          return peer ? [{ id: player_id, name: peer.name, ...pose }] : [];
+        }));
       }
       const session = await sessions.get('student', token);
       const student = students.get(session?.account_id);

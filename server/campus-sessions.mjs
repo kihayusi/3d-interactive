@@ -33,6 +33,13 @@ export function createCampusSessions(request, secretKey) {
       if (!token) return;
       await request(`campus_sessions?kind=eq.${kind}&token_hash=eq.${hashToken(token)}`, { method: 'DELETE' });
     },
+    async syncPresence(token, scope, pose) {
+      const response = await request('rpc/sync_campus_presence', {
+        method: 'POST',
+        body: JSON.stringify({ session_token_hash: hashToken(token), requested_scope: scope, next_pose: pose }),
+      });
+      return response.json();
+    },
     async claimAdminAttempt(ip) {
       const response = await request('rpc/claim_campus_admin_attempt', {
         method: 'POST',
