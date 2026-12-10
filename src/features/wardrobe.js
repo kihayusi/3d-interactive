@@ -61,27 +61,10 @@ export function setupWardrobe(avatar, materials, stopWalking) {
   const form = dialog.querySelector('form');
   const portrait = document.querySelector('#portrait');
   const presetButtons = [...dialog.querySelectorAll('.preset-chip')];
-  const storageKey = 'bcc-ano.avatar.v1';
+  const defaultStorageKey = 'bcc-ano.avatar.v1';
+  let storageKey = defaultStorageKey;
   const fields = [...form.querySelectorAll('[name]')];
-
-  let saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem(storageKey)) ?? {};
-  } catch {}
-
-  if (!saved.top && saved.sleeves === 'long') {
-    saved.top = 'sweater';
-  }
-
-  for (const field of fields) {
-    const value = saved[field.name];
-    if (value == null) continue;
-    const valid =
-      field.type === 'color'
-        ? /^#[0-9a-f]{6}$/i.test(value)
-        : [...field.options].some(o => o.value === value);
-    if (valid) field.value = value;
-  }
+  const defaults = new FormData(form);
 
   const studio = new T.Scene();
   studio.background = new T.Color(0xdce8db);
@@ -186,7 +169,29 @@ export function setupWardrobe(avatar, materials, stopWalking) {
     draw();
   }
 
-  apply();
+  function loadAppearance(student) {
+    storageKey = student?.avatarStyle ? `${defaultStorageKey}.${student.id}` : defaultStorageKey;
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey)) ?? {};
+    } catch {}
+
+    if (!saved.top && saved.sleeves === 'long') saved.top = 'sweater';
+
+    for (const field of fields) {
+      const fallback = field.name === 'style' && student?.avatarStyle
+        ? student.avatarStyle
+        : defaults.get(field.name);
+      const value = saved[field.name] ?? fallback;
+      const valid = field.type === 'color'
+        ? /^#[0-9a-f]{6}$/i.test(value)
+        : [...field.options].some(option => option.value === value);
+      field.value = valid ? value : fallback;
+    }
+    apply();
+  }
+
+  loadAppearance();
 
   form.addEventListener('input', () => {
     apply();
@@ -236,4 +241,5 @@ export function setupWardrobe(avatar, materials, stopWalking) {
   });
 
   new ResizeObserver(draw).observe(portrait);
+  return loadAppearance;
 }
