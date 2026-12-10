@@ -331,7 +331,6 @@ pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))setPad(e);};
 pad.onlostpointercapture=()=>{axis.set(0,0);pad.firstChild.style.transform='';};
 const forward=new T.Vector3(),right=new T.Vector3(),delta=new T.Vector3();
 const indoorView=createIndoorView(renderer.domElement);
-const cameraHint=document.querySelector('#camera-hint');
 const destinationGuide=createDestinationGuide(scene,storeyHeight);
 const campusNoticeEl=document.querySelector('#campus-notice');
 const campusNoticeTitle=document.querySelector('#campus-notice-title');
@@ -416,7 +415,6 @@ renderer.setAnimationLoop(time=>{
  if(inside===orbit.enabled){
    orbit.enabled=!inside;
    avatar.visible=!inside;
-   cameraHint.textContent=inside?'Drag to look around':'Drag to orbit';
    if(!inside)followSnap=true;
  }
  if(!inside){
