@@ -5,7 +5,7 @@
 // student schedule awareness, and strict authorized KB grounding.
 // =========================================================================
 
-import { STAIRWELLS } from '../stairs.js';
+import { STAIRWELLS } from '../src/shared/stairs.js';
 
 export const DEFAULT_AI_CONFIG = {
   assistantName: 'BCC Campus AI',
