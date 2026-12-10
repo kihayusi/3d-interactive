@@ -1,7 +1,7 @@
-import { furnishRoomLayout } from './room-furniture.js';
+import { furnishRoomLayout } from '../rooms/room-furniture.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { STAIRWELLS, addWalkableStairGeometry } from './stairs.js';
+import { STAIRWELLS, addWalkableStairGeometry } from '../shared/stairs.js';
 
 // Builds Floors 2, 3, and 4 matching the upper-floor plan (Grids A-U, Rows 2-8):
 // - North: 8 classrooms + central Computer Room (I-M)

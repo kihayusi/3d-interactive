@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { ROOM_LAYOUTS, isModeledClassroom } from '../room-layouts.js';
+import { ROOM_LAYOUTS, isModeledClassroom } from '../src/shared/room-layouts.js';
 import { normalizeAiConfig } from './campus-ai-engine.mjs';
 
 export class CampusStoreError extends Error {

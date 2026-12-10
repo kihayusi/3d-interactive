@@ -1,9 +1,9 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { createCampusDirectory } from '../campus-directory.js';
+import { createCampusDirectory } from '../src/shared/campus-directory.js';
 import { askCampusAI, DEFAULT_AI_CONFIG, normalizeAiConfig } from './campus-ai-engine.mjs';
 import { CampusStoreError, createCampusStore } from './campus-store.mjs';
 
-import { ROOM_LAYOUTS, isModeledClassroom } from '../room-layouts.js';
+import { ROOM_LAYOUTS, isModeledClassroom } from '../src/shared/room-layouts.js';
 
 const STOREY_HEIGHT = 2.5 * 1.45; // Matches main.js (3.625)
 

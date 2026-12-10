@@ -5,7 +5,7 @@
 // with administrator-configured prompts and authorized knowledge base.
 // =========================================================================
 
-import { findLocationByRoomCode } from './campus-directory.js';
+import { findLocationByRoomCode } from '../shared/campus-directory.js';
 
 const FLOOR_LABELS = ['Ground Floor (1F)', '2nd Floor (2F)', '3rd Floor (3F)', '4th Floor (4F)'];
 

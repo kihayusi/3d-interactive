@@ -1,7 +1,7 @@
-import { furnishRoomLayout } from './room-furniture.js';
+import { furnishRoomLayout } from '../rooms/room-furniture.js';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { STAIRWELLS, addWalkableStairGeometry } from './stairs.js';
+import { STAIRWELLS, addWalkableStairGeometry } from '../shared/stairs.js';
 
 // Builds the full Ground / First Floor interior (Grids A-U, Rows 2-8)
 // inside the 82.5m x 24m building footprint, with batched geometry,

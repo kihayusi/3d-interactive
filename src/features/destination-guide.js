@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { STAIRWELLS } from './stairs.js';
+import { STAIRWELLS } from '../shared/stairs.js';
 
 const CORRIDOR_Z = -11.7;
 const FRONT_ENTRANCE_OUT = { x: 0, z: 5.2 };

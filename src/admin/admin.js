@@ -1,6 +1,6 @@
 // BCC Ano Campus · Administrator Dashboard Controller
 
-import { ROOM_LAYOUTS, isModeledClassroom } from './room-layouts.js';
+import { ROOM_LAYOUTS, isModeledClassroom } from '../shared/room-layouts.js';
 
 const state = {
   admin: null,

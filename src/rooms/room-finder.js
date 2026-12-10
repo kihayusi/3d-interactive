@@ -1,4 +1,4 @@
-import { searchDirectory } from './campus-directory.js';
+import { searchDirectory } from '../shared/campus-directory.js';
 
 const CATEGORY_LABELS = {
   classroom: 'Classroom',
