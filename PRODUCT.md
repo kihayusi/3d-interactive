@@ -53,3 +53,5 @@ A browser-native, walkable 3D digital twin of the actual BCC Ano Campus grounds 
 For a new environment, apply the SQL migration in `supabase/migrations` to the target project. Copy `.env.example` to `.env.local` and set `SUPABASE_URL` and `SUPABASE_SECRET_KEY` using the project's API settings. The server accepts a current secret key or a legacy `service_role` key. Keep `.env.local` private.
 
 Set `BCC_ADMIN_PASSWORD` to enable admin sign-in. The default admin ID is `BCC-ADMIN`. Run `npm run dev` to serve the site and API together. The first request that needs campus data imports `data/campus-store.json` if the Supabase table is empty, or uses the bundled demo data if the file is absent. Subsequent edits save to Supabase.
+
+For Vercel, select the Vite preset and add the variables from `.env.example` to the project settings. Store `SUPABASE_SECRET_KEY` and `BCC_ADMIN_PASSWORD` as secrets. Vercel serves the API through `api/campus.mjs`. Student and administrator sessions are shared through Supabase.
