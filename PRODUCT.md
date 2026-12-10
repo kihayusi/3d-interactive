@@ -27,7 +27,7 @@ A browser-native, walkable 3D digital twin of the actual BCC Ano Campus grounds 
 ## Capabilities and Constraints
 
 - **Implemented features:** Student sign-in gate (`/api/student/*` via Vite middleware), 3D campus grounds and multi-floor interiors, outdoor orbit and indoor eye-level camera views, campus directory, room finder, destination guide, avatar wardrobe customizer, campus chat with avatar speech bubbles, and student timetable modal. Campus content, assistant settings, and logs persist in Supabase.
-- **Capstone demo scope:** Student authentication (`BCC-DEMO`) and the class timetable remain a capstone demo with no live school SIS backend yet. Demo credentials must stay easy to use and clearly represented as demo data.
+- **Capstone demo scope:** `BCC-DEMO` and `BCC-DEMO-GIRL` share a sample class timetable and the demo password `CampusDemo1`. They are capstone demo accounts.
 - **Performance & compatibility:** Must remain responsive over a live Three.js WebGL canvas on both desktop and mobile viewports.
 
 ## Brand Commitments
@@ -38,7 +38,7 @@ A browser-native, walkable 3D digital twin of the actual BCC Ano Campus grounds 
 ## Evidence on Hand
 
 - Live interactive 3D campus scene and UI in `index.html`, `style.css`, `main.js`, `student-login.js`, `wardrobe.js`, `campus-directory.js`, `room-finder.js`, `destination-guide.js`, and 3D building/scenery modules.
-- Sample capstone timetable and demo student account (`BCC-DEMO` / `Demo Student`) in `server/campus-api.mjs`.
+- Sample capstone timetable and demo student profiles in `server/campus-api.mjs`. Mia (`BCC-DEMO-GIRL`) starts with a bob hairstyle and has separate wardrobe settings in the browser.
 - **Absences not to fabricate:** No live SIS/enrollment data, real student records, official institutional testimonials, or production deployment SLA claims.
 
 ## Product Principles

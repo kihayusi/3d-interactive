@@ -280,7 +280,7 @@ resize();reset();window.addEventListener('resize',resize);
 document.querySelector('#reset').onclick=reset;
 document.querySelector('#help').onclick=()=>{const tips=document.querySelector('#tips');tips.hidden=!tips.hidden;};
 const keys=new Set(), axis=new T.Vector2();
-setupWardrobe(avatar,wardrobeMaterials,()=>{keys.clear();axis.set(0,0);});
+const loadAvatarAppearance=setupWardrobe(avatar,wardrobeMaterials,()=>{keys.clear();axis.set(0,0);});
 const chatInput=document.querySelector('#chat-input');
 const chatForm=document.querySelector('#chat-form');
 const messages=document.querySelector('#messages');
@@ -461,4 +461,4 @@ setupStudentLogin(()=>{
   const match=findLocationByRoomCode(campusDirectory,roomCode);
   if(match)roomFinder.selectDestination(match);
   else roomFinder.open();
-});
+},loadAvatarAppearance);

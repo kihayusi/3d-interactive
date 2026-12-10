@@ -13,14 +13,15 @@ const STOREY_HEIGHT = 2.5 * 1.45; // Matches main.js (3.625)
 // =========================================================================
 // STUDENT AUTH (existing capstone demo flow)
 // =========================================================================
-const student = { id: 'BCC-DEMO', name: 'Demo Student' };
+const demoStudent = { id: 'BCC-DEMO', name: 'Demo Student' };
+const demoGirl = { id: 'BCC-DEMO-GIRL', name: 'Mia (Demo)', avatarStyle: 'bob' };
+const students = new Map([[demoStudent.id, demoStudent], [demoGirl.id, demoGirl]]);
 const timetable = [
   { day: 'Monday', time: '08:00–09:30', subject: 'Introduction to Computing', room: 'DEMO-101' },
   { day: 'Monday', time: '10:00–11:30', subject: 'Purposive Communication', room: 'DEMO-102' },
   { day: 'Wednesday', time: '09:00–11:00', subject: 'Computer Programming', room: 'DEMO-LAB' },
   { day: 'Friday', time: '13:00–14:30', subject: 'Mathematics in the Modern World', room: 'DEMO-103' },
 ];
-const schedules = new Map([[student.id, timetable]]);
 
 // =========================================================================
 // DEFAULT SEED DATA (anchored to BCC Ano Campus)
@@ -477,15 +478,14 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
 
       // Resolve logged-in student session securely from HttpOnly cookie (if signed in)
       const session = await sessions.get('student', getCookie(req, 'bcc_session'));
-      const activeStudent = session?.account_id === student.id ? student : null;
-      const activeTimetable = activeStudent ? schedules.get(student.id) : null;
+      const activeStudent = students.get(session?.account_id) ?? null;
 
       const question = sanitizeString(parsed.data?.question, 500);
       const result = askCampusAI(store, question, {
         history: Array.isArray(parsed.data?.history) ? parsed.data.history.slice(-8) : [],
         context: parsed.data?.context || {},
         student: activeStudent,
-        timetable: activeTimetable,
+        timetable: activeStudent ? timetable : null,
       });
 
       if (question) {
@@ -521,7 +521,8 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
           return reply(...await signInAdmin(req, res, submittedId, submittedPassword, true));
         }
 
-        if (submittedId !== student.id || submittedPassword !== 'CampusDemo1') {
+        const student = students.get(submittedId);
+        if (!student || submittedPassword !== 'CampusDemo1') {
           return reply(401, {});
         }
         const maxAge = 8 * 3600;
@@ -536,9 +537,10 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
         return reply(200, {});
       }
       const session = await sessions.get('student', token);
-      if (session?.account_id !== student.id) return reply(401, {});
+      const student = students.get(session?.account_id);
+      if (!student) return reply(401, {});
       if (req.method === 'GET' && pathname === '/api/student/session') return reply(200, student);
-      if (req.method === 'GET' && pathname === '/api/student/schedule') return reply(200, schedules.get(student.id));
+      if (req.method === 'GET' && pathname === '/api/student/schedule') return reply(200, timetable);
       return reply(404, {});
     }
 
@@ -889,7 +891,7 @@ export function createCampusApiMiddleware(env = process.env, { vercel = false } 
         if (parsed.errorCode) return reply(parsed.errorCode, { error: 'Invalid payload' });
         const result = askCampusAI(store, parsed.data?.question, {
           context: parsed.data?.context || { avatar: { x: 0, z: 9.5, floor: 0, inside: false } },
-          student: parsed.data?.simulateStudent ? student : null,
+          student: parsed.data?.simulateStudent ? demoStudent : null,
           timetable: parsed.data?.simulateStudent ? timetable : null,
         });
         return reply(200, result);

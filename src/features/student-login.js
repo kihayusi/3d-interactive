@@ -1,4 +1,4 @@
-export function setupStudentLogin(resetCampus, onSelectRoom){
+export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
   const screen=document.querySelector('#login-screen');
   const form=document.querySelector('#student-login');
   const error=document.querySelector('#login-error');
@@ -38,6 +38,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom){
     document.body.classList.toggle('signed-out',!active);
     world.inert=header.inert=!active;
     screen.hidden=active;
+    onStudentChange?.(student);
     document.querySelector('#student-name').textContent=student?.name??'';
     if(accountBtn)accountBtn.hidden=isGuest;
     if(headerLogout){
