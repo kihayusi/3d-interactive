@@ -5,6 +5,7 @@
 //     turn LEFT on the mid-landing, and climb the LEFT half (x < cx) back to zEntry.
 //   - Otherwise (leftSideUp):
 //     Enter on the LEFT half (x < cx), turn RIGHT on the mid-landing, climb the RIGHT half.
+export const STEPS_PER_FLIGHT = 10;
 export const STAIRWELLS = [
   {
     name: 'central',
@@ -92,7 +93,7 @@ export function resolveStairHeight(stair, x, z, currentY, storeyHeight) {
 
 // Build matching 3D switchback staircase geometry for one storey (baseY -> baseY + storeyHeight)
 export function addWalkableStairGeometry(box, colors, stair, baseY, storeyHeight) {
-  const stepsPerFlight = 10;
+  const stepsPerFlight = STEPS_PER_FLIGHT;
   const halfH = storeyHeight / 2;
   const stepH = halfH / stepsPerFlight;
   const flightW = stair.width / 2 - 0.06;

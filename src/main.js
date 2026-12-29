@@ -8,7 +8,6 @@ import { createDestinationGuide } from './features/destination-guide.js';
 import { setupRoomFinder } from './rooms/room-finder.js';
 import { setupCampusAI } from './features/campus-ai.js';
 import { buildFrontEntrance } from './campus/front-entrance.js';
-import {setupStudentLogin} from './features/student-login.js';
 import {setupCampusPresence} from './features/campus-presence.js';
 import {setupCampusChat} from './features/campus-chat.js';
 import {setupWardrobe} from './features/wardrobe.js';
@@ -17,13 +16,18 @@ import { createCampusCats } from './campus/cats.js';
 import { createScenery } from './campus/scenery.js';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createStaticBatches } from './campus/static-batches.js';
 
 // Start the directory request while the outdoor scene is being built.
 const campusDataRequest = fetch('/api/public/campus', { signal: AbortSignal.timeout(5000) })
   .then(response => response.ok ? response.json() : null)
   .catch(() => null);
 
+// Give the login form a paint before starting synchronous WebGL setup.
+await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+let verifyStudentSession;
+let framePending=false,sceneReady=false;
 const world = document.querySelector('#world');
 const renderer = new T.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
@@ -53,21 +57,11 @@ const facadeScale=buildingWidth/32;
 const buildingVerticalScale=1.45;
 const roofTop=(10.18+.46/2)*buildingVerticalScale;
 const updateScenery=createScenery(scene,sun,ambient,{period:'morning',rain:false},roofTop,16.15*facadeScale);
-const materials=new Map(), batches=new Map();
+const exterior = createStaticBatches({ castShadow: true });
 let modelTransform=null;
 const cube=new T.BoxGeometry(), sphere=new T.SphereGeometry(1,16,12), foliage=new T.IcosahedronGeometry(1,0);
-function part(geo,color,x,y,z,w,h,d,parent){
-  if(!materials.has(color)) materials.set(color,new T.MeshStandardMaterial({color,roughness:.88}));
-  const mesh=new T.Mesh(geo,materials.get(color));
-  mesh.position.set(x,y,z);mesh.scale.set(w,h,d);
-  if(parent){mesh.castShadow=true;parent.add(mesh);}
-  else{
-    mesh.updateMatrix();
-    if(modelTransform) mesh.matrix.premultiply(modelTransform);
-    if(!batches.has(color)) batches.set(color,[]);
-    batches.get(color).push(geo.clone().applyMatrix4(mesh.matrix));
-  }
-  return mesh;
+function part(geo,color,x,y,z,w,h,d){
+  exterior.add(geo,color,x,y,z,w,h,d,{parentMatrix:modelTransform});
 }
 const box=(...args)=>part(cube,...args);
 const ball=(...args)=>part(sphere,...args);
@@ -149,7 +143,7 @@ part(new T.ExtrudeGeometry(arch,{depth:.45,bevelEnabled:false}),cream,0,10.08,1.
 box(cream,0,.012,1.05,7.9,.05,2.1);
 modelTransform=null;
 {
-  const sealTex=new T.TextureLoader().load('/bcc-logo.png');
+  const sealTex=new T.TextureLoader().load('/bcc-logo.png',requestRender);
   sealTex.colorSpace=T.SRGBColorSpace;
   sealTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
   const sealZ=1.79*(buildingDepth/8)+.06;
@@ -243,15 +237,11 @@ buildFrontEntrance(scene,obstacle);
 const campusData = await campusDataRequest;
 const campusDirectory = Array.isArray(campusData?.locations) ? campusData.locations : createCampusDirectory(storeyHeight);
 const rooms = new Map(campusDirectory.map(room => [room.id, room]));
-buildFirstFloor(scene,(x,z,w,d)=>registerFloorObstacle(0,x,z,w,d),storeyHeight,rooms);
-buildUpperFloors(scene,registerFloorObstacle,storeyHeight,rooms);
-for(const [color,geos] of batches){
-  const geometry=mergeGeometries(geos.map(g=>g.index ? g.toNonIndexed() : g));
-  const mesh=new T.Mesh(geometry,materials.get(color));
-  mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
-  geos.forEach(g=>g.dispose());
-}
-batches.clear();
+const floors = [
+  buildFirstFloor(scene,(x,z,w,d)=>registerFloorObstacle(0,x,z,w,d),storeyHeight,rooms),
+  ...buildUpperFloors(scene,registerFloorObstacle,storeyHeight,rooms),
+];
+exterior.finish(scene);
 
 const { avatar, legs, wardrobeMaterials } = createAvatar();
 const followHeight=1.2;
@@ -278,7 +268,12 @@ function reset(){
   orbit.update();
 }
 function resize(){camera.aspect=world.clientWidth/world.clientHeight;camera.updateProjectionMatrix();renderer.setSize(world.clientWidth,world.clientHeight,false);}
-resize();reset();window.addEventListener('resize',resize);
+resize();reset();
+window.addEventListener('resize',()=>{
+  resize();
+  requestRender();
+});
+renderer.domElement.addEventListener('webglcontextrestored',requestRender);
 document.querySelector('#reset').onclick=reset;
 document.querySelector('#help').onclick=()=>{const tips=document.querySelector('#tips');tips.hidden=!tips.hidden;};
 const keys=new Set(), axis=new T.Vector2();
@@ -391,7 +386,15 @@ let last=0,phase=0,lastAiPillUpdate=0;
 const walkMaxDistance=42;
 const followTarget=new T.Vector3(), followShift=new T.Vector3();
 let followSnap=true;
-renderer.setAnimationLoop(time=>{
+// The login backdrop needs one frame, then only redraws on resize, resource
+// load or session changes. A single pending frame also coalesces resize events.
+function requestRender(){
+  if(!sceneReady || framePending)return;
+  framePending=true;
+  requestAnimationFrame(renderFrame);
+}
+function renderFrame(time){
+ framePending=false;
  const dt=Math.min((time-last)/1000,.05);last=time;
  const pressed=(a,b)=>Number(keys.has(a)||keys.has(b));
  const x=pressed('d','arrowright')-pressed('a','arrowleft')+axis.x;
@@ -445,11 +448,21 @@ renderer.setAnimationLoop(time=>{
  updateCats(time,dt);
  updateScenery(time,dt,view,inside);
  campusPresence.update(time,dt,p,currentFloor,inside);
+ // Only the ground-floor entrance is open. Orbiting may put the camera
+ // through the facade even when the avatar is still outdoors.
+ const cameraInBuilding=isIndoors(view.position) && view.position.y<=roofTop;
+ for(let i=0;i<floors.length;i++){
+   // Keep the flights above and below visible through the open stairwells.
+   floors[i].visible=inside ? Math.abs(currentFloor-i)<=1 : i===0 || cameraInBuilding;
+ }
  renderer.render(scene,view);
  if(inside)bubble.hidden=true; else positionBubble(view,time);
-});
+ if(!world.inert)requestRender();
+}
+sceneReady=true;
+requestRender();
 
-const verifyStudentSession=setupStudentLogin(()=>{
+export function resetCampus(){
   keys.clear();
   axis.set(0,0);
   bubbleUntil=0;
@@ -459,12 +472,16 @@ const verifyStudentSession=setupStudentLogin(()=>{
   campusAI.close();
   campusAI.reset();
   reset();
-},roomCode=>{
+}
+export function selectRoom(roomCode){
   const match=findLocationByRoomCode(campusDirectory,roomCode);
   if(match)roomFinder.selectDestination(match);
   else roomFinder.open();
-},student=>{
+}
+export function setStudent(student,verifySession){
+  verifyStudentSession=verifySession;
   wardrobe.loadAppearance(student);
   campusChat.setStudent(student);
   campusPresence.setStudent(student);
-});
+  requestRender();
+}

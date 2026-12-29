@@ -1,16 +1,13 @@
 import { furnishRoomLayout } from '../rooms/room-furniture.js';
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createStaticBatches } from './static-batches.js';
 import { STAIRWELLS, addWalkableStairGeometry } from '../shared/stairs.js';
 
 // Builds the full Ground / First Floor interior (Grids A-U, Rows 2-8)
 // inside the 82.5m x 24m building footprint, with batched geometry,
 // collision obstacles, furniture, walkable staircases, and room signage.
 export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625, rooms = new Map()) {
-  const cube = new T.BoxGeometry();
-  const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 10);
-  const batches = new Map();
-  const materials = new Map();
+  const { box, cyl, finish } = createStaticBatches();
 
   const CEIL_Y = 3.52;
   const WALL_H = 3.48;
@@ -57,43 +54,6 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625, rooms = n
     whitePlaster: 0xf6f6f3,
     column: 0xf4f3ee,
   };
-
-  function getMaterial(color, opts = {}) {
-    const key = `${color}_${opts.emissive ? 1 : 0}_${opts.roughness ?? 0.88}_${opts.opacity ?? 1}`;
-    if (!materials.has(key)) {
-      const params = {
-        color,
-        roughness: opts.roughness ?? 0.88,
-      };
-      if (opts.emissive) {
-        params.emissive = new T.Color(color);
-        params.emissiveIntensity = 0.75;
-      }
-      if (opts.opacity !== undefined && opts.opacity < 1) {
-        params.transparent = true;
-        params.opacity = opts.opacity;
-      }
-      materials.set(key, new T.MeshStandardMaterial(params));
-    }
-    return key;
-  }
-
-  const m4 = new T.Matrix4();
-  const pos = new T.Vector3();
-  const quat = new T.Quaternion();
-  const scl = new T.Vector3();
-
-  function addGeo(geo, color, x, y, z, w, h, d, opts) {
-    const key = getMaterial(color, opts);
-    pos.set(x, y, z);
-    scl.set(w, h, d);
-    m4.compose(pos, quat, scl);
-    if (!batches.has(key)) batches.set(key, []);
-    batches.get(key).push(geo.clone().applyMatrix4(m4));
-  }
-
-  const box = (color, x, y, z, w, h, d, opts) => addGeo(cube, color, x, y, z, w, h, d, opts);
-  const cyl = (color, x, y, z, r, h, opts) => addGeo(cylinder, color, x, y, z, r * 2, h, r * 2, opts);
 
   // Horizontal (X-aligned) wall with optional doorway openings: doors = [centerX, ...]
   function wallX(x1, x2, z, doors = [], doorW = DOOR_W) {
@@ -169,7 +129,6 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625, rooms = n
 
   // Room signage above doorways or on walls
   const signGroup = new T.Group();
-  scene.add(signGroup);
   function roomSign(text, x, y, z, rotY = 0, width = 1.6, height = 0.36) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -779,21 +738,12 @@ export function buildFirstFloor(scene, obstacle, storeyHeight = 3.625, rooms = n
   obstacle(X.S + 0.42, -3.2, 0.68, 2.85);
 
   // =========================================================================
-  // 6. MERGE BATCHED GEOMETRY INTO SCENE
+  // 6. ADD STATIC INSTANCES
   // =========================================================================
   const interiorGroup = new T.Group();
   interiorGroup.name = 'FirstFloorInterior';
-  for (const [key, geos] of batches) {
-    const merged = mergeGeometries(geos.map(g => (g.index ? g.toNonIndexed() : g)));
-    const mesh = new T.Mesh(merged, materials.get(key));
-    mesh.castShadow = false;
-    mesh.receiveShadow = true;
-    interiorGroup.add(mesh);
-    geos.forEach(g => g.dispose());
-  }
-  batches.clear();
-  cube.dispose();
-  cylinder.dispose();
+  interiorGroup.add(signGroup);
+  finish(interiorGroup);
   scene.add(interiorGroup);
 
   return interiorGroup;

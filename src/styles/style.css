@@ -171,7 +171,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--login-terracotta);
+  color: #994b30;
 }
 .login-brand strong {
   font: 600 17px/1.2 var(--login-serif);
@@ -353,7 +353,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #778b82;
+  color: var(--login-muted);
   font-size: 12px;
   font-weight: 500;
 }
@@ -390,8 +390,8 @@
 }
 
 @keyframes login-card-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { transform: translateY(14px) scale(0.985); }
+  to { transform: translateY(0) scale(1); }
 }
 @keyframes login-spin {
   to { transform: rotate(360deg); }

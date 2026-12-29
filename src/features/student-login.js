@@ -1,4 +1,4 @@
-export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
+export function setupStudentLogin(campusReady){
   const screen=document.querySelector('#login-screen');
   const form=document.querySelector('#student-login');
   const error=document.querySelector('#login-error');
@@ -17,6 +17,8 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
   const headerLogout=document.querySelector('#header-logout');
   const guestBtn=document.querySelector('#guest-login');
   let currentStudent=null;
+  let campus;
+  let campusFailed=false;
 
   function setPasswordVisible(visible){
     passwordInput.type=visible?'text':'password';
@@ -26,19 +28,30 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
     togglePassword.classList.toggle('is-visible',visible);
   }
   function setLoading(loading,label='Sign in'){
-    submit.disabled=loading;
+    if(campusFailed){
+      loading=false;
+      label='Campus unavailable';
+    }else if(currentStudent && !campus){
+      loading=true;
+      label='Opening campus…';
+    }
+    submit.disabled=guestBtn.disabled=loading || campusFailed;
     submit.classList.toggle('is-loading',loading);
     submit.setAttribute('aria-busy',String(loading));
     if(submitLabel)submitLabel.textContent=label;
   }
   function setStudent(student){
     currentStudent=student;
+    setLoading(false);
+    if(student && !campus){
+      return;
+    }
     const active=Boolean(student);
     const isGuest=Boolean(student?.guest);
     document.body.classList.toggle('signed-out',!active);
     world.inert=header.inert=!active;
     screen.hidden=active;
-    onStudentChange?.(student);
+    campus?.setStudent(student,verifySession);
     document.querySelector('#student-name').textContent=student?.name??'';
     if(accountBtn)accountBtn.hidden=isGuest;
     if(headerLogout){
@@ -51,7 +64,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
     if(!active){
       for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
       list.replaceChildren();
-      resetCampus();
+      campus?.resetCampus();
       idInput.focus();
     }else{
       form.reset();
@@ -60,6 +73,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
     window.dispatchEvent(new Event('resize'));
   }
   function loginError(message){
+    if(campusFailed)message='Could not load the 3D campus. Reload the page to try again.';
     errorText.textContent=message;
     error.hidden=!message;
     form.classList.toggle('has-error',Boolean(message));
@@ -87,9 +101,19 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
     throw new Error('Session lookup failed');
   }
 
+  const verifySession=()=>checkSession(true);
+  campusReady.then(module=>{
+    campus=module;
+    if(currentStudent)setStudent(currentStudent);
+  },()=>{
+    campusFailed=true;
+    setLoading(false);
+    loginError();
+  });
+
   submit.disabled=true;
   checkSession().catch(()=>loginError('Could not reach the campus server. Try signing in again.'))
-    .finally(()=>{submit.disabled=false;});
+    .finally(()=>{if(!currentStudent)setLoading(false);});
 
   if(togglePassword){
     togglePassword.onclick=()=>{
@@ -149,7 +173,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
       }
       setStudent(accountData);
     }catch{loginError('Could not reach the campus server. Try again.');}
-    finally{setLoading(false,'Sign in');}
+    finally{setLoading(false);}
   };
   document.querySelector('#account-button').onclick=async ()=>{
     list.replaceChildren();
@@ -171,7 +195,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
         detail.textContent=[entry.day,entry.time,entry.room].join(' · ');
         info.append(title,detail);
         row.append(info);
-        if(onSelectRoom && entry.room){
+        if(entry.room){
           const navBtn=document.createElement('button');
           navBtn.type='button';
           navBtn.className='schedule-locate';
@@ -179,7 +203,7 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
           navBtn.setAttribute('aria-label',`Set ${entry.room} as destination`);
           navBtn.onclick=()=>{
             account.close();
-            onSelectRoom(entry.room);
+            campus.selectRoom(entry.room);
           };
           row.append(navBtn);
         }
@@ -209,7 +233,5 @@ export function setupStudentLogin(resetCampus, onSelectRoom, onStudentChange){
   for(const btn of [document.querySelector('#logout'),headerLogout]){
     if(btn)btn.onclick=()=>handleLogout(btn);
   }
-  const verifySession=()=>checkSession(true);
   window.addEventListener('focus',()=>verifySession().catch(()=>{}));
-  return verifySession;
 }

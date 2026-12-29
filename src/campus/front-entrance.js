@@ -1,14 +1,13 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createStaticBatches } from './static-batches.js';
 
 // Builds the front entrance portico, sweeping curved side canopies, white center steps,
 // symmetric left & right PWD access ramps with white tubular handrails, potted plants,
 // outdoor AC units, campus banners, and modern LED streetlights matching the real BCC facade.
 export function buildFrontEntrance(scene, obstacle) {
-  const cube = new T.BoxGeometry();
-  const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 10);
-  const batches = new Map();
-  const materials = new Map();
+  const batches = createStaticBatches({ castShadow: true, roughness: 0.85, emissiveIntensity: 0.85 });
+  const box = (color, x, y, z, w, h, d, rot, opts) => batches.box(color, x, y, z, w, h, d, { ...opts, rotation: rot });
+  const cyl = (color, x, y, z, r, h, rot, opts) => batches.cyl(color, x, y, z, r, h, { ...opts, rotation: rot });
 
   const C = {
     plaster: 0xebe5d8,
@@ -28,43 +27,6 @@ export function buildFrontEntrance(scene, obstacle) {
     lampHead: 0xdce1e4,
     lampGlow: 0xfff8e2,
   };
-
-  function getMat(color, opts = {}) {
-    const key = `${color}_${opts.emissive ? 1 : 0}_${opts.roughness ?? 0.85}_${opts.opacity ?? 1}`;
-    if (!materials.has(key)) {
-      const p = { color, roughness: opts.roughness ?? 0.85 };
-      if (opts.emissive) {
-        p.emissive = new T.Color(color);
-        p.emissiveIntensity = 0.85;
-      }
-      if (opts.opacity !== undefined && opts.opacity < 1) {
-        p.transparent = true;
-        p.opacity = opts.opacity;
-      }
-      materials.set(key, new T.MeshStandardMaterial(p));
-    }
-    return key;
-  }
-
-  const m4 = new T.Matrix4();
-  const pos = new T.Vector3();
-  const quat = new T.Quaternion();
-  const scl = new T.Vector3();
-  const euler = new T.Euler();
-
-  function addGeo(geo, color, x, y, z, w, h, d, rot = [0, 0, 0], opts) {
-    const key = getMat(color, opts);
-    pos.set(x, y, z);
-    euler.set(rot[0], rot[1], rot[2]);
-    quat.setFromEuler(euler);
-    scl.set(w, h, d);
-    m4.compose(pos, quat, scl);
-    if (!batches.has(key)) batches.set(key, []);
-    batches.get(key).push(geo.clone().applyMatrix4(m4));
-  }
-
-  const box = (color, x, y, z, w, h, d, rot, opts) => addGeo(cube, color, x, y, z, w, h, d, rot, opts);
-  const cyl = (color, x, y, z, r, h, rot, opts) => addGeo(cylinder, color, x, y, z, r * 2, h, r * 2, rot, opts);
 
   const decorGroup = new T.Group();
   decorGroup.name = 'FrontEntranceDecor';
@@ -284,21 +246,11 @@ export function buildFrontEntrance(scene, obstacle) {
   }
 
   // =========================================================================
-  // 6. MERGE BATCHED GEOMETRY INTO SCENE
+  // 6. ADD STATIC INSTANCES
   // =========================================================================
   const group = new T.Group();
   group.name = 'FrontEntrance';
-  for (const [key, geos] of batches) {
-    const merged = mergeGeometries(geos.map(g => (g.index ? g.toNonIndexed() : g)));
-    const mesh = new T.Mesh(merged, materials.get(key));
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    group.add(mesh);
-    geos.forEach(g => g.dispose());
-  }
-  batches.clear();
-  cube.dispose();
-  cylinder.dispose();
+  batches.finish(group);
   scene.add(group);
 
   return group;

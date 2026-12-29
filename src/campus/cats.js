@@ -1,58 +1,52 @@
 import * as T from 'three';
+import { createStaticBatches } from './static-batches.js';
 
 const round = new T.SphereGeometry(1, 12, 9);
 const ear = new T.ConeGeometry(1, 1, 3);
-const materials = new Map();
-
-function shape(parent, geometry, color, position, scale) {
-  if (!materials.has(color)) materials.set(color, new T.MeshStandardMaterial({color, roughness: .95}));
-  const mesh = new T.Mesh(geometry, materials.get(color));
-  mesh.position.set(...position);
-  mesh.scale.set(...scale);
-  mesh.castShadow = true;
-  parent.add(mesh);
-  return mesh;
-}
 
 function makeCat(scene, coat, markings, patchX, phase) {
   const cat = new T.Group();
   scene.add(cat);
+  // Batch the details of each independently animated body part.
+  const { add, finish } = createStaticBatches({ castShadow: true, receiveShadow: false, roughness: .95 });
   const torso = new T.Group();
   cat.add(torso);
-  shape(torso, round, coat, [0, 0, 0], [.22, .22, .41]);
+  add(round, coat, 0, 0, 0, .22, .22, .41);
+  finish(torso);
   const head = new T.Group();
   torso.add(head);
-  shape(head, round, coat, [0, 0, 0], [.205, .19, .18]);
+  add(round, coat, 0, 0, 0, .205, .19, .18);
   for (const side of [-1, 1]) {
-    const outer = shape(head, ear, coat, [side*.135, .17, -.025], [.095, .19, .08]);
-    outer.rotation.z = -side*.18;
-    shape(head, ear, 0xc69587, [side*.135, .17, .019], [.057, .12, .043]).rotation.z = outer.rotation.z;
-    shape(head, round, 0xa7ad70, [side*.092, .027, .152], [.039,.028,.022]);
-    shape(head, round, 0x272821, [side*.092, .027, .172], [.009,.023,.006]);
-    shape(head, round, 0xefe3d0, [side*.047,-.049,.165], [.066,.048,.055]);
-    shape(head, round, markings, [side*.065,.117,.111], [.022,.049,.022]);
+    const tilt = { rotation: [0, 0, -side*.18] };
+    add(ear, coat, side*.135, .17, -.025, .095, .19, .08, tilt);
+    add(ear, 0xc69587, side*.135, .17, .019, .057, .12, .043, tilt);
+    add(round, 0xa7ad70, side*.092, .027, .152, .039,.028,.022);
+    add(round, 0x272821, side*.092, .027, .172, .009,.023,.006);
+    add(round, 0xefe3d0, side*.047,-.049,.165, .066,.048,.055);
+    add(round, markings, side*.065,.117,.111, .022,.049,.022);
   }
-  shape(head, round, 0x835e58, [0,-.026,.209], [.032,.021,.017]);
+  add(round, 0x835e58, 0,-.026,.209, .032,.021,.017);
+  finish(head);
   const legs = [];
   for (const front of [false,true]) for (const side of [-1,1]) {
     const leg = new T.Group();
     cat.add(leg);
     const width = front ? .065 : .099;
-    shape(leg, round, coat, [0,-.105,0], [width,.15,width]);
-    shape(leg, round, 0xe7daca, [0,-.222,.025], [.068,.048,.089]);
+    add(round, coat, 0,-.105,0, width,.15,width);
+    add(round, 0xe7daca, 0,-.222,.025, .068,.048,.089);
+    finish(leg);
     legs.push({leg,front,side});
   }
   const tail = new T.Group();
   cat.add(tail);
-  let joint = tail;
+  const joint = new T.Matrix4();
+  const segment = new T.Matrix4();
   for (let i=0; i<6; i++) {
-    const section = new T.Group();
-    section.position.z = i ? -.093 : 0;
-    section.rotation.x = i<3 ? .32 : -.21;
-    joint.add(section);
-    shape(section, round, i%3===2 ? markings : coat, [0,0,-.047], [.055-i*.003,.055-i*.003,.084]);
-    joint = section;
+    segment.makeRotationX(i<3 ? .32 : -.21).setPosition(0,0,i ? -.093 : 0);
+    joint.multiply(segment);
+    add(round, i%3===2 ? markings : coat, 0,0,-.047, .055-i*.003,.055-i*.003,.084, { parentMatrix: joint });
   }
+  finish(tail);
   cat.position.y = .113;
   let travel = phase;
   let sit = phase === 0 ? 1 : 0;

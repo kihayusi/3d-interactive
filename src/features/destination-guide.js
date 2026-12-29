@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { STAIRWELLS } from '../shared/stairs.js';
+import { STAIRWELLS, findStairwell, STEPS_PER_FLIGHT } from '../shared/stairs.js';
 
 const CORRIDOR_Z = -11.7;
 const FRONT_ENTRANCE_OUT = { x: 0, z: 5.2 };
@@ -64,9 +64,58 @@ function pickBestStairwell(avatarPos, destPos) {
   return best;
 }
 
+// The central shaft interrupts the corridor on every floor. Use the open
+// lobby side whenever a route enters, leaves or crosses the shaft area.
+function connectFloor(pts, target, y) {
+  const from = pts.at(-1);
+  const lobby = p => Math.abs(p.x) < 5 && p.z > STAIRWELLS[0].zEntry;
+  const add = (x, z) => pts.push({ x, z, y });
+  if (lobby(from) !== lobby(target)) {
+    const pass = ((lobby(from) ? target : from).x < 0 ? -1 : 1) * LOBBY_PASS_X;
+    if (lobby(from)) {
+      add(pass, LOBBY_PASS_Z);
+      add(pass, CORRIDOR_Z);
+    } else {
+      add(from.x, CORRIDOR_Z);
+      add(pass, CORRIDOR_Z);
+      add(pass, LOBBY_PASS_Z);
+    }
+  } else if (!lobby(from) && Math.abs(from.x - target.x) > 0.5) {
+    add(from.x, CORRIDOR_Z);
+    if (from.x * target.x < 0) {
+      const pass = Math.sign(from.x) * LOBBY_PASS_X;
+      add(pass, CORRIDOR_Z);
+      add(pass, LOBBY_PASS_Z);
+      add(-pass, LOBBY_PASS_Z);
+      add(-pass, CORRIDOR_Z);
+    }
+  }
+  add(target.x, target.z);
+}
+
+function appendRoomPath(pts, dest, y) {
+  const from = pts.at(-1);
+  const door = dest.door;
+  const target = dest.position;
+  if (door && Math.hypot(from.x - target.x, from.z - target.z) > 2.6) {
+    const inRoom = (from.z - door.z) * (target.z - door.z) >= 0 &&
+      Math.hypot(from.x - target.x, from.z - target.z) < 5.5;
+    if (!inRoom) {
+      if (Math.hypot(from.x - door.x, from.z - door.z) > 2.2) {
+        connectFloor(pts, { x: door.x, z: door.z > -9 ? -6 : CORRIDOR_Z }, y);
+      }
+      pts.push({ ...door, y });
+    }
+  } else if (!door) {
+    connectFloor(pts, target, y);
+    return;
+  }
+  pts.push({ ...target, y });
+}
+
 // Round sharp waypoint corners with quadratic Bezier fillets and subdivide
 // segments so the ribbon flows smoothly around turns and over steps.
-function buildSmoothPath(rawPoints, floor, storeyHeight, inside, avatarPos) {
+function buildSmoothPath(rawPoints, floor, storeyHeight, inside) {
   const cleaned = [];
   for (const p of rawPoints) {
     const prev = cleaned[cleaned.length - 1];
@@ -93,7 +142,7 @@ function buildSmoothPath(rawPoints, floor, storeyHeight, inside, avatarPos) {
     const outDz = next.z - curr.z;
     const outLen = Math.hypot(outDx, outDz);
 
-    if (inLen < 0.25 || outLen < 0.25) {
+    if (prev.y !== curr.y || curr.y !== next.y || inLen < 0.25 || outLen < 0.25) {
       filleted.push(curr);
       continue;
     }
@@ -124,17 +173,17 @@ function buildSmoothPath(rawPoints, floor, storeyHeight, inside, avatarPos) {
 
   // Subdivide segments so surface elevation changes (steps/porch) stay smooth
   const sampled = [];
-  const pushSample = (x, z) => {
+  const pushSample = (x, z, y) => {
     const prev = sampled[sampled.length - 1];
     if (prev && Math.hypot(x - prev.x, z - prev.z) < 0.04) return;
     sampled.push({
       x,
-      y: samplePathY(x, z, floor, storeyHeight),
+      y: z > -0.55 && y < 0.5 ? samplePathY(x, z, 0, storeyHeight) : y,
       z,
     });
   };
 
-  pushSample(filleted[0].x, filleted[0].z);
+  pushSample(filleted[0].x, filleted[0].z, filleted[0].y);
   for (let i = 0; i < filleted.length - 1; i++) {
     const a = filleted[i];
     const b = filleted[i + 1];
@@ -151,21 +200,7 @@ function buildSmoothPath(rawPoints, floor, storeyHeight, inside, avatarPos) {
 
     for (let s = 1; s <= steps; s++) {
       const f = s / steps;
-      pushSample(a.x + (b.x - a.x) * f, a.z + (b.z - a.z) * f);
-    }
-  }
-
-  // If the avatar is mid-staircase, gently blend the very start to avatar height
-  const footY = avatarPos.y - 0.13;
-  const onStairSlope = Math.abs(footY - floor * storeyHeight) > 0.22;
-  if (onStairSlope && sampled.length > 1) {
-    const startY = footY + 0.14;
-    let acc = 0;
-    sampled[0].y = startY;
-    for (let i = 1; i < sampled.length && acc < 2.2; i++) {
-      acc += Math.hypot(sampled[i].x - sampled[i - 1].x, sampled[i].z - sampled[i - 1].z);
-      const blend = smoothstep(0, 2.2, acc);
-      sampled[i].y = startY * (1 - blend) + sampled[i].y * blend;
+      pushSample(a.x + (b.x - a.x) * f, a.z + (b.z - a.z) * f, a.y + (b.y - a.y) * f);
     }
   }
 
@@ -208,7 +243,7 @@ function makeLabelTexture(code, name) {
   // Room name
   ctx.fillStyle = '#fffdf6';
   ctx.font = '600 32px system-ui, -apple-system, sans-serif';
-  const clipped = name.length > 26 ? `${name.slice(0, 25)}…` : name;
+  const clipped = name.length > 26 ? `${name.slice(0, 25)}â€¦` : name;
   ctx.fillText(clipped, canvas.width / 2, 96);
 
   const tex = new T.CanvasTexture(canvas);
@@ -400,8 +435,8 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
   }
 
   const ribbonGeo = new T.BufferGeometry();
-  ribbonGeo.setAttribute('position', new T.BufferAttribute(ribbonPositions, 3));
-  ribbonGeo.setAttribute('uv', new T.BufferAttribute(ribbonUvs, 2));
+  ribbonGeo.setAttribute('position', new T.BufferAttribute(ribbonPositions, 3).setUsage(T.DynamicDrawUsage));
+  ribbonGeo.setAttribute('uv', new T.BufferAttribute(ribbonUvs, 2).setUsage(T.DynamicDrawUsage));
   ribbonGeo.setIndex(new T.BufferAttribute(ribbonIndices, 1));
   ribbonGeo.setDrawRange(0, 0);
 
@@ -484,6 +519,8 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
 
   const camForward = new T.Vector3();
 
+  const stairClearance = storeyHeight / (2 * STEPS_PER_FLIGHT) + 0.065;
+
   function computeWaypoints(avatarPos, currentFloor, inside) {
     const dest = destination;
     const pts = [];
@@ -491,6 +528,18 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
     const destY = samplePathY(dest.position.x, dest.position.z, dest.floor, storeyHeight);
 
     pts.push({ x: avatarPos.x, y: curY, z: avatarPos.z });
+
+    if (inside) {
+      const stair = findStairwell(avatarPos.x, avatarPos.z);
+      const height = Math.round((avatarPos.y - 0.13) / storeyHeight * 1e6) / 1e6;
+      const moving = stair && Math.abs(height - currentFloor) > 1e-6;
+      const goal = dest.indoor ? dest.floor : 0;
+      if (moving || currentFloor !== goal) {
+        if (moving) pts[0].y = avatarPos.y - 0.13 + stairClearance;
+        return viaStairs(pts, stair ?? pickBestStairwell(avatarPos, dest.indoor ? dest.position : LOBBY_HUB),
+          moving ? height : currentFloor, moving);
+      }
+    }
 
     if (!dest.indoor) {
       // Destination is outdoors
@@ -513,20 +562,6 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
         return { points: pts, hint: null, nextTarget: pts[1] ?? dest.position, stairTarget: null };
       }
       // Currently inside -> head to ground floor then front entrance
-      if (currentFloor > 0) {
-        const stair = pickBestStairwell(avatarPos, LOBBY_HUB);
-        if (Math.abs(avatarPos.z - CORRIDOR_Z) > 2.2) {
-          pts.push({ x: avatarPos.x, y: curY, z: CORRIDOR_Z });
-        }
-        pts.push({ x: stair.cx, y: curY, z: CORRIDOR_Z });
-        pts.push({ x: stair.cx, y: curY, z: stair.zEntry });
-        return {
-          points: pts,
-          hint: 'Take stairs down to Ground Floor (1F)',
-          nextTarget: { x: stair.cx, z: stair.zEntry },
-          stairTarget: { x: stair.cx, z: stair.zEntry, direction: -1 },
-        };
-      }
       // On 1F heading outside: route around central staircase through side lobby arch
       if (Math.abs(avatarPos.x) > 5.2 && Math.abs(avatarPos.z - CORRIDOR_Z) > 2.2) {
         pts.push({ x: avatarPos.x, y: curY, z: CORRIDOR_Z });
@@ -562,14 +597,7 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
       }
       pts.push({ x: LOBBY_HUB.x, y: 0.10, z: LOBBY_HUB.z });
       if (dest.floor > 0) {
-        const central = STAIRWELLS[0];
-        pts.push({ x: central.cx + 0.7, y: 0.10, z: central.zEntry });
-        return {
-          points: pts,
-          hint: `Enter Main Building, then take stairs up to ${dest.floorShort}`,
-          nextTarget: alreadyOnPorch ? LOBBY_HUB : FRONT_ENTRANCE_OUT,
-          stairTarget: null,
-        };
+        return viaStairs(pts, STAIRWELLS[0], 0, false);
       }
       if (dest.door) {
         const passX = dest.door.x < 0 ? -LOBBY_PASS_X : LOBBY_PASS_X;
@@ -587,59 +615,64 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
       };
     }
 
-    // Both avatar and destination are indoors
-    if (currentFloor !== dest.floor) {
-      const stair = pickBestStairwell(avatarPos, dest.position);
-      const direction = dest.floor > currentFloor ? 'up' : 'down';
-      const inLobby = currentFloor === 0 && Math.abs(avatarPos.x) < 5.0 && avatarPos.z > -9.6;
-      if (inLobby && stair === STAIRWELLS[0]) {
-        // Walk directly to the open south side of the central lobby staircase
-        pts.push({ x: stair.cx + 0.75, y: curY, z: stair.zEntry + 0.3 });
-      } else {
-        if (inLobby) {
-          const passX = stair.cx < 0 ? -LOBBY_PASS_X : LOBBY_PASS_X;
-          pts.push({ x: passX, y: curY, z: LOBBY_PASS_Z });
-          pts.push({ x: passX, y: curY, z: CORRIDOR_Z });
-        } else if (Math.abs(avatarPos.z - CORRIDOR_Z) > 2.2) {
-          pts.push({ x: avatarPos.x, y: curY, z: CORRIDOR_Z });
-        }
-        pts.push({ x: stair.cx, y: curY, z: CORRIDOR_Z });
-        pts.push({ x: stair.cx, y: curY, z: stair.zEntry });
+    appendRoomPath(pts, dest, curY);
+    return { points: pts, hint: null, nextTarget: pts[1], stairTarget: null };
+  }
+
+  function viaStairs(pts, stair, level, onStairs) {
+    const dest = destination;
+    const goal = dest.indoor ? dest.floor : 0;
+    const direction = Math.sign(goal - level);
+    const { cx, width, rightSideUp, zEntry, zMid, zLanding } = stair;
+    const offset = direction * (rightSideUp ? 1 : -1) * width / 4;
+    const startX = cx + offset;
+    const endX = cx - offset;
+    const turnZ = (zMid + zLanding) / 2;
+    const approachZ = zEntry - Math.sign(zMid - zEntry) * 0.85;
+    const outside = pts.length > 1;
+    const from = pts.at(-1);
+    const start = { x: startX, z: approachZ, y: from.y };
+    const atEntry = Math.abs(from.x - startX) < width / 4 &&
+      Math.abs(from.z - zEntry) <= Math.abs(approachZ - zEntry);
+    if (!onStairs && !atEntry) {
+      connectFloor(pts, start, from.y);
+    }
+    // The movement solver rounds to the next floor halfway up. Keep following
+    // the current switchback until the avatar actually clears the second flight.
+    let f = direction > 0 ? Math.floor(level) : Math.ceil(level);
+    for (; f !== goal; f += direction) {
+      const mid = f + direction * 0.5;
+      // Clear the leading edge of each tread.
+      const add = (x, z, h) => pts.push({ x, z, y: h * storeyHeight + stairClearance });
+      const progress = (level - mid) * direction;
+      if (progress < 0) {
+        if ((level - f) * direction <= 0) add(startX, zEntry, f);
+        add(startX, zMid, mid);
+        add(startX, turnZ, mid);
       }
-      return {
-        points: pts,
-        hint: `Take ${stair.name} stairs ${direction} to ${dest.floorLabel}`,
-        nextTarget: pts[1] ?? { x: stair.cx, z: stair.zEntry },
-        stairTarget: { x: stair.cx + (inLobby && stair === STAIRWELLS[0] ? 0.75 : 0), z: stair.zEntry, direction: dest.floor > currentFloor ? 1 : -1 },
-      };
+      if (progress <= 0) {
+        add(endX, turnZ, mid);
+        add(endX, zMid, mid);
+      }
+      add(endX, zEntry, f + direction);
+      const y = samplePathY(endX, approachZ, f + direction, storeyHeight);
+      pts.push({ x: endX, z: approachZ, y });
+      if (f + direction !== goal) pts.push({ x: startX, z: approachZ, y });
     }
-
-    // Same floor indoors
-    const distDirect = Math.hypot(dest.position.x - avatarPos.x, dest.position.z - avatarPos.z);
-    if (distDirect < 6.2 || !dest.door) {
-      pts.push({ x: dest.position.x, y: destY, z: dest.position.z });
-      return { points: pts, hint: null, nextTarget: dest.position, stairTarget: null };
+    const exit = pts.at(-1);
+    if (dest.indoor) appendRoomPath(pts, dest, exit.y);
+    else {
+      connectFloor(pts, LOBBY_HUB, exit.y);
+      pts.push({ ...FRONT_ENTRANCE_OUT, y: 0.22 }, { ...dest.position, y: samplePathY(dest.position.x, dest.position.z, 0, storeyHeight) });
     }
-
-    const distToDoor = Math.hypot(dest.door.x - avatarPos.x, dest.door.z - avatarPos.z);
-    if (distToDoor < 2.2) {
-      pts.push({ x: dest.position.x, y: destY, z: dest.position.z });
-      return { points: pts, hint: null, nextTarget: dest.position, stairTarget: null };
-    }
-
-    // On 1F in the central lobby, curve neatly around the central stairs & info desk
-    const inGroundLobby = currentFloor === 0 && Math.abs(avatarPos.x) < 5.0 && avatarPos.z > -9.5;
-    if (inGroundLobby) {
-      const passX = dest.door.x < 0 ? -LOBBY_PASS_X : LOBBY_PASS_X;
-      pts.push({ x: passX, y: curY, z: LOBBY_PASS_Z });
-      pts.push({ x: passX, y: curY, z: CORRIDOR_Z });
-    } else if (Math.abs(avatarPos.z - CORRIDOR_Z) > 2.0 && Math.abs(avatarPos.x - dest.door.x) > 4.5) {
-      pts.push({ x: avatarPos.x, y: curY, z: CORRIDOR_Z });
-    }
-    pts.push({ x: dest.door.x, y: curY, z: CORRIDOR_Z });
-    pts.push({ x: dest.door.x, y: curY, z: dest.door.z });
-    pts.push({ x: dest.position.x, y: destY, z: dest.position.z });
-    return { points: pts, hint: null, nextTarget: pts[1] ?? dest.position, stairTarget: null };
+    const target = dest.indoor ? dest.floorLabel : 'Ground Floor (1F)';
+    return {
+      points: pts,
+      hint: outside ? `Enter Main Building, then take stairs up to ${target}` :
+        `Take ${stair.name} stairs ${direction > 0 ? 'up' : 'down'} to ${target}`,
+      nextTarget: pts.find(p => Math.hypot(p.x - pts[0].x, p.z - pts[0].z) > 0.35),
+      stairTarget: onStairs || outside || atEntry ? null : { ...start, direction },
+    };
   }
 
   function updateRibbonGeometry(samples, ribbonWidth) {
@@ -729,13 +762,20 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
       ribbonUvs[vRight * 2 + 1] = totalLen;
     }
 
-    ribbonGeo.attributes.position.needsUpdate = true;
-    ribbonGeo.attributes.uv.needsUpdate = true;
+    for (const attribute of [ribbonGeo.attributes.position, ribbonGeo.attributes.uv]) {
+      attribute.clearUpdateRanges();
+      attribute.addUpdateRange(0, n * 2 * attribute.itemSize);
+      attribute.needsUpdate = true;
+    }
     ribbonGeo.setDrawRange(0, (n - 1) * 6);
     return totalLen;
   }
 
+  let route;
+  const routeOrigin = new T.Vector3();
+
   function setDestination(place) {
+    route = null;
     destination = place;
     arrived = false;
     if (!place) {
@@ -787,7 +827,7 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
     const totalDist = Math.hypot(dx, destination.position.y - (avatarPos.y - 0.13), dz);
 
     const arrivalRadius = destination.indoor ? 2.6 : 4.2;
-    if (sameFloor && horizontalDist <= arrivalRadius) {
+    if (sameFloor && Math.abs(avatarPos.y - 0.13 - currentFloor * storeyHeight) < 0.2 && horizontalDist <= arrivalRadius) {
       arrived = true;
     } else if (horizontalDist > arrivalRadius + 1.5 || !sameFloor) {
       arrived = false;
@@ -806,8 +846,12 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
     // Hide label when right inside the beacon so it doesn't clutter first-person view
     labelSprite.visible = !(inside && horizontalDist < 3.2);
 
-    // Compute and draw smooth guided wayfinding ribbon
-    const { points, hint, nextTarget, stairTarget } = computeWaypoints(avatarPos, currentFloor, inside);
+    // Camera rotation and animated chevrons don't change the route geometry.
+    if (!route || !routeOrigin.equals(avatarPos) || route.floor !== currentFloor || route.inside !== inside) {
+      routeOrigin.copy(avatarPos);
+      route = { ...computeWaypoints(avatarPos, currentFloor, inside), floor: currentFloor, inside };
+    }
+    const { points, hint, nextTarget, stairTarget } = route;
 
     if (arrived || points.length < 2) {
       ribbonGeo.setDrawRange(0, 0);
@@ -819,8 +863,12 @@ export function createDestinationGuide(scene, storeyHeight = 3.625) {
         ? 0.48
         : T.MathUtils.clamp(0.76 + (camDist - 18) * 0.006, 0.76, 1.32);
 
-      const samples = buildSmoothPath(points, currentFloor, storeyHeight, inside, avatarPos);
-      const totalLen = updateRibbonGeometry(samples, ribbonWidth);
+      if (route.width === undefined || Math.abs(route.width - ribbonWidth) > 0.0001) {
+        route.samples ??= buildSmoothPath(points, currentFloor, storeyHeight, inside);
+        route.totalLen = updateRibbonGeometry(route.samples, ribbonWidth);
+        route.width = ribbonWidth;
+      }
+      const totalLen = route.totalLen;
 
       const u = ribbonMat.uniforms;
       u.uTime.value = t;

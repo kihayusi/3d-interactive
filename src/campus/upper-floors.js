@@ -1,6 +1,6 @@
 import { furnishRoomLayout } from '../rooms/room-furniture.js';
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createStaticBatches } from './static-batches.js';
 import { STAIRWELLS, addWalkableStairGeometry } from '../shared/stairs.js';
 
 // Builds Floors 2, 3, and 4 matching the upper-floor plan (Grids A-U, Rows 2-8):
@@ -23,10 +23,7 @@ export function buildUpperFloors(scene, registerFloorObstacle, storeyHeight, roo
 }
 
 function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight, rooms) {
-  const cube = new T.BoxGeometry();
-  const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 10);
-  const batches = new Map();
-  const materials = new Map();
+  const { box, cyl, finish } = createStaticBatches();
 
   const FLOOR_Y = baseY + 0.08;
   const WALL_H = 3.4;
@@ -68,36 +65,6 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight, rooms) 
     lightPanel: 0xfffaf0,
     column: 0xeae1cd,
   };
-
-  function getMaterial(color, opts = {}) {
-    const key = `${color}_${opts.emissive ? 1 : 0}_${opts.roughness ?? 0.88}`;
-    if (!materials.has(key)) {
-      const params = { color, roughness: opts.roughness ?? 0.88 };
-      if (opts.emissive) {
-        params.emissive = new T.Color(color);
-        params.emissiveIntensity = 0.75;
-      }
-      materials.set(key, new T.MeshStandardMaterial(params));
-    }
-    return key;
-  }
-
-  const m4 = new T.Matrix4();
-  const pos = new T.Vector3();
-  const quat = new T.Quaternion();
-  const scl = new T.Vector3();
-
-  function addGeo(geo, color, x, y, z, w, h, d, opts) {
-    const key = getMaterial(color, opts);
-    pos.set(x, y, z);
-    scl.set(w, h, d);
-    m4.compose(pos, quat, scl);
-    if (!batches.has(key)) batches.set(key, []);
-    batches.get(key).push(geo.clone().applyMatrix4(m4));
-  }
-
-  const box = (color, x, y, z, w, h, d, opts) => addGeo(cube, color, x, y, z, w, h, d, opts);
-  const cyl = (color, x, y, z, r, h, opts) => addGeo(cylinder, color, x, y, z, r * 2, h, r * 2, opts);
 
   function wallX(x1, x2, z, doors = [], doorW = DOOR_W) {
     const minX = Math.min(x1, x2);
@@ -568,19 +535,8 @@ function buildUpperFloor(scene, obstacle, floorNum, baseY, storeyHeight, rooms) 
   obstacle(X.S + 0.42, -3.2, 0.68, 2.85);
 
   // =========================================================================
-  // 7. MERGE BATCHED GEOMETRY
+  // 7. ADD STATIC INSTANCES
   // =========================================================================
-  for (const [key, geos] of batches) {
-    const merged = mergeGeometries(geos.map(g => (g.index ? g.toNonIndexed() : g)));
-    const mesh = new T.Mesh(merged, materials.get(key));
-    mesh.castShadow = false;
-    mesh.receiveShadow = true;
-    floorGroup.add(mesh);
-    geos.forEach(g => g.dispose());
-  }
-  batches.clear();
-  cube.dispose();
-  cylinder.dispose();
-
+  finish(floorGroup);
   return floorGroup;
 }
